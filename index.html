@@ -252,14 +252,14 @@
   .bars { display: flex; flex-direction: column; gap: 15px; margin: 4px 0 0; }
   .bar-row { display: grid; grid-template-columns: 92px 1fr 62px; align-items: center; gap: 13px; }
   .bar-row .lb { font-size: 14px; font-weight: 600; }
-  .bar-row .tr { height: 26px; border-radius: 7px; background: var(--card-2); overflow: hidden; }
-  .bar-row .fl { height: 100%; border-radius: 7px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+  .bar-row .tr { display: block; height: 26px; border-radius: 7px; background: var(--card-2); overflow: hidden; }
+  .bar-row .fl { display: block; height: 100%; border-radius: 7px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
   .bar-row.on .fl { background: var(--red); }
   .bar-row .vl { font-family: var(--fm); font-size: 15px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
   .bar-row.on .vl { color: var(--red); }
 
   .mix { display: flex; height: 34px; border-radius: 9px; overflow: hidden; margin: 4px 0 12px; }
-  .mix span { display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .mix span { display: flex; flex: none; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap; }
   .mix .m1 { background: var(--red); }
   .mix .m2 { background: color-mix(in srgb, var(--red) 72%, #fff 28%); }
   .mix .m3 { background: color-mix(in srgb, var(--red) 48%, #fff 52%); }
