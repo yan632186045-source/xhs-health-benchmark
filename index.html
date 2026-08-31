@@ -10,16 +10,19 @@
   :root {
     --bg:        #F6F6F7;
     --card:      #FFFFFF;
-    --card-2:    #FAFAFA;
+    --card-2:    #F4F4F6;
     --ink:       #2E2E33;
     --ink-2:     #61616B;
     --muted:     #9A9AA3;
-    --hair:      #EDEDF0;
+    --hair:      #EAEAEE;
     --red:       #FF2442;
     --red-soft:  #FFF0F2;
     --red-ink:   #E01B37;
     --blue:      #3A5B8C;
+    --amber-bg:  #FFF4E5;
+    --amber-ink: #A2650E;
     --shadow:    0 1px 2px rgba(20,20,30,.05), 0 6px 20px rgba(20,20,30,.05);
+    --shadow-l:  0 2px 6px rgba(20,20,30,.06), 0 14px 40px rgba(20,20,30,.07);
 
     --fs: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
           "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
@@ -28,233 +31,221 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #141417; --card: #1D1D21; --card-2: #232329;
-      --ink: #ECECEF; --ink-2: #B4B4BE; --muted: #85858F; --hair: #2C2C33;
-      --red: #FF4D66; --red-soft: #33191E; --red-ink: #FF7286; --blue: #8FB2E0;
+      --bg:#141417; --card:#1D1D21; --card-2:#26262C;
+      --ink:#ECECEF; --ink-2:#B4B4BE; --muted:#85858F; --hair:#2E2E36;
+      --red:#FF4D66; --red-soft:#3A1A20; --red-ink:#FF8095; --blue:#8FB2E0;
+      --amber-bg:#3A2E17; --amber-ink:#E0B45F;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.28);
+      --shadow-l: 0 2px 6px rgba(0,0,0,.34), 0 14px 40px rgba(0,0,0,.32);
     }
   }
   :root[data-theme="dark"] {
-    --bg: #141417; --card: #1D1D21; --card-2: #232329;
-    --ink: #ECECEF; --ink-2: #B4B4BE; --muted: #85858F; --hair: #2C2C33;
-    --red: #FF4D66; --red-soft: #33191E; --red-ink: #FF7286; --blue: #8FB2E0;
+    --bg:#141417; --card:#1D1D21; --card-2:#26262C;
+    --ink:#ECECEF; --ink-2:#B4B4BE; --muted:#85858F; --hair:#2E2E36;
+    --red:#FF4D66; --red-soft:#3A1A20; --red-ink:#FF8095; --blue:#8FB2E0;
+    --amber-bg:#3A2E17; --amber-ink:#E0B45F;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.28);
+    --shadow-l: 0 2px 6px rgba(0,0,0,.34), 0 14px 40px rgba(0,0,0,.32);
   }
 
   * { box-sizing: border-box; }
 
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--fs);
-    font-size: 16px;
-    line-height: 1.78;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--fs); font-size: 16px; line-height: 1.78;
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 96px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 110px; }
+  .narrow { max-width: 74ch; }
 
-  /* ── 顶部 ───────────────────────── */
+  /* ══ 顶部 ══ */
 
   .top {
-    background: var(--card);
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    padding: 34px 28px 30px;
-    margin-top: 24px;
-    border-top: 4px solid var(--red);
+    background: var(--card); border-radius: 24px; box-shadow: var(--shadow-l);
+    padding: 46px 44px 40px; margin-top: 28px; border-top: 5px solid var(--red);
   }
-
   .kicker {
-    display: inline-block;
-    background: var(--red-soft);
-    color: var(--red-ink);
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: .04em;
-    padding: 5px 12px;
-    border-radius: 100px;
-    margin-bottom: 16px;
+    display: inline-block; background: var(--red-soft); color: var(--red-ink);
+    font-size: 12.5px; font-weight: 600; letter-spacing: .04em;
+    padding: 5px 13px; border-radius: 100px; margin-bottom: 18px;
   }
-
   h1 {
-    font-size: clamp(25px, 5.4vw, 35px);
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: -.01em;
-    margin: 0 0 16px;
+    font-size: clamp(28px, 4.4vw, 44px); line-height: 1.26; font-weight: 700;
+    letter-spacing: -.015em; margin: 0 0 18px;
   }
   h1 .q { color: var(--red); }
+  .lede { font-size: 16.5px; line-height: 1.85; color: var(--ink-2); margin: 0; max-width: 66ch; }
+  .stamps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hair); }
+  .stamp { font-size: 12px; color: var(--muted); background: var(--card-2); border-radius: 100px; padding: 4px 12px; }
 
-  .lede { font-size: 15.5px; line-height: 1.85; color: var(--ink-2); margin: 0; }
+  /* ══ 目录 ══ */
 
-  .stamps {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--hair);
+  .toc {
+    background: var(--card); border-radius: 20px; box-shadow: var(--shadow);
+    padding: 28px 30px 30px; margin-top: 18px;
   }
-  .stamp {
-    font-size: 12px; color: var(--muted);
-    background: var(--card-2); border-radius: 100px; padding: 4px 11px;
+  .toc-h { display: flex; align-items: baseline; gap: 11px; margin-bottom: 20px; }
+  .toc-h b { font-size: 17px; font-weight: 700; }
+  .toc-h span { font-size: 13px; color: var(--muted); }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px,1fr)); gap: 12px; }
+  .toc-i {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card-2); border-radius: 14px; padding: 17px 18px 18px;
+    border: 1.5px solid transparent; transition: border-color .14s ease, transform .14s ease;
   }
-
-  /* ── 区块 ───────────────────────── */
-
-  section { margin-top: 40px; }
-
-  .sec-h { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding-left: 4px; }
-  .sec-h .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; }
-  .sec-h h2 { font-size: 21px; font-weight: 700; margin: 0; letter-spacing: -.01em; }
-
-  h3 {
-    font-size: 17px; font-weight: 700; margin: 30px 0 12px;
-    display: flex; align-items: baseline; gap: 8px;
+  .toc-i:hover { border-color: var(--red); transform: translateY(-2px); }
+  .toc-i:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  .toc-i .n {
+    font-family: var(--fm); font-size: 11.5px; font-weight: 700; color: var(--red);
+    letter-spacing: .08em; display: block; margin-bottom: 7px;
   }
-  h3 .n {
-    font-size: 13px; color: var(--red); font-weight: 700;
-    background: var(--red-soft); border-radius: 8px; padding: 2px 8px; flex: none;
-  }
+  .toc-i .t { font-size: 15.5px; font-weight: 700; display: block; margin-bottom: 5px; }
+  .toc-i .d { font-size: 13px; color: var(--ink-2); line-height: 1.6; display: block; }
 
-  .box {
-    background: var(--card); border-radius: 18px; box-shadow: var(--shadow);
-    padding: 24px 24px 26px;
+  /* ══ 区块标题（更显眼） ══ */
+
+  section { margin-top: 56px; scroll-margin-top: 20px; }
+
+  .sec-h { margin: 0 0 22px; }
+  .sec-h .bar { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .sec-h .chip {
+    font-family: var(--fm); font-size: 12px; font-weight: 700; letter-spacing: .12em;
+    color: #fff; background: var(--red); padding: 6px 13px; border-radius: 8px;
+    flex: none; box-shadow: 0 2px 8px rgba(255,36,66,.3);
   }
+  .sec-h .rule { flex: 1; height: 2px; background: var(--hair); border-radius: 2px; }
+  .sec-h h2 {
+    font-size: clamp(24px, 3.2vw, 34px); font-weight: 700; margin: 0;
+    letter-spacing: -.02em; line-height: 1.24;
+  }
+  .sec-h .sub { font-size: 14.5px; color: var(--muted); margin: 7px 0 0; }
+
+  h3 { font-size: 18px; font-weight: 700; margin: 34px 0 13px; display: flex; align-items: baseline; gap: 9px; }
+  h3 .n { font-size: 13px; color: var(--red); font-weight: 700; background: var(--red-soft); border-radius: 8px; padding: 2px 9px; flex: none; }
+  h3:first-child { margin-top: 0; }
+
+  .box { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 28px 30px 30px; }
   .box + .box { margin-top: 14px; }
+  .box p { max-width: 74ch; }
 
   p { margin: 0 0 15px; }
   p:last-child { margin-bottom: 0; }
-
   strong { font-weight: 600; }
   .mark { background: linear-gradient(transparent 62%, var(--red-soft) 62%); font-weight: 600; }
   .num { font-family: var(--fm); font-variant-numeric: tabular-nums; }
 
-  /* ── 数据卡 ─────────────────────── */
+  /* ══ 数据卡 ══ */
 
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px,1fr)); gap: 12px; }
-  .fact {
-    background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 20px 18px;
-  }
-  .fact b {
-    display: block; font-size: 28px; font-weight: 700; line-height: 1.1;
-    color: var(--red); font-variant-numeric: tabular-nums; margin-bottom: 7px;
-  }
-  .fact span { display: block; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
-  .fact em { display: block; font-size: 11.5px; font-style: normal; color: var(--muted); margin-top: 8px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 14px; }
+  .fact { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 24px 22px; }
+  .fact b { display: block; font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--red); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .fact span { display: block; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+  .fact em { display: block; font-size: 11.5px; font-style: normal; color: var(--muted); margin-top: 9px; }
 
-  /* ── 账号卡 ─────────────────────── */
+  /* ══ 笔记卡示意图 ══ */
 
-  .tier { margin-top: 28px; }
-  .tier-h {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    padding: 0 4px 12px;
+  .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px,1fr)); gap: 16px; margin: 6px 0 0; }
+  .note { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+  .note-cv { aspect-ratio: 3/4; position: relative; background: var(--card-2); }
+  .note-cv svg { width: 100%; height: 100%; display: block; }
+  .cv-tag {
+    position: absolute; left: 11px; top: 11px; z-index: 2;
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 7px;
+    background: rgba(46,46,51,.86); color: #fff;
   }
-  .tier-h b { font-size: 16.5px; font-weight: 700; }
+  .note-b { padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .note-t { font-size: 14px; font-weight: 700; line-height: 1.5; margin: 0; }
+  .note-a { font-size: 12px; color: var(--muted); margin: 0; }
+  .note-s { display: flex; gap: 14px; margin-top: auto; padding-top: 9px; border-top: 1px solid var(--hair); font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .note-s b { font-weight: 700; color: var(--ink); }
+  .note.hit .note-s b { color: #fff; background: var(--red); padding: 1px 7px; border-radius: 6px; }
+  .note-v { font-size: 12.5px; color: var(--ink-2); margin: 0; line-height: 1.55; }
+
+  .cap {
+    font-size: 13.5px; line-height: 1.7; color: var(--ink-2); margin: 16px 0 0;
+    padding: 13px 16px; background: var(--card-2); border-radius: 12px; max-width: 80ch;
+  }
+
+  /* SVG 主题类 */
+  .note-cv .fi{fill:var(--ink)} .note-cv .fm2{fill:var(--muted)} .note-cv .fi2{fill:var(--ink-2)}
+  .note-cv .fbg{fill:var(--card-2)} .note-cv .fr{fill:var(--red)} .note-cv .frs{fill:var(--red-soft)}
+  .note-cv .fri{fill:var(--red-ink)} .note-cv .sh{stroke:var(--hair)} .note-cv .fh{fill:var(--hair)}
+  .note-cv .tm{font-family:var(--fm)} .note-cv .tb{font-family:var(--fs)}
+
+  /* ══ 账号卡 ══ */
+
+  .tier { margin-top: 30px; }
+  .tier-h { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; padding: 0 2px 14px; }
+  .tier-h b { font-size: 18px; font-weight: 700; }
   .tier-h span { font-size: 13.5px; color: var(--muted); }
 
-  .acct {
-    background: var(--card); border-radius: 18px; box-shadow: var(--shadow);
-    padding: 22px 22px 20px; margin-bottom: 14px;
-  }
+  .accts { display: grid; grid-template-columns: repeat(auto-fit, minmax(452px,1fr)); gap: 16px; align-items: start; }
+  .acct { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 24px 24px 22px; }
 
-  .acct-h { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 9px; }
-  .acct-h .nm { font-size: 17.5px; font-weight: 700; letter-spacing: -.01em; }
+  .acct-h { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 10px; }
+  .acct-h .nm { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
 
-  .tag {
-    font-size: 11.5px; font-weight: 500; padding: 3px 9px; border-radius: 100px;
-    background: var(--card-2); color: var(--ink-2); white-space: nowrap;
-  }
+  .tag { font-size: 11.5px; font-weight: 500; padding: 3px 10px; border-radius: 100px; background: var(--card-2); color: var(--ink-2); white-space: nowrap; }
   .tag.xhs { background: var(--red-soft); color: var(--red-ink); font-weight: 600; }
-  .tag.dy  { background: #EEEEF2; color: #4A4A55; font-weight: 600; }
+  .tag.dy  { background: #E9E9EE; color: #4A4A55; font-weight: 600; }
   .tag.f   { font-family: var(--fm); font-variant-numeric: tabular-nums; }
-  .tag.w   { background: #FFF4E5; color: #A2650E; }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .tag.dy { background: #2A2A32; color: #C6C6D0; }
-    :root:not([data-theme="light"]) .tag.w  { background: #3A2E17; color: #E0B45F; }
-  }
-  :root[data-theme="dark"] .tag.dy { background: #2A2A32; color: #C6C6D0; }
-  :root[data-theme="dark"] .tag.w  { background: #3A2E17; color: #E0B45F; }
+  .tag.w   { background: var(--amber-bg); color: var(--amber-ink); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.dy { background:#2C2C34; color:#C6C6D0; } }
+  :root[data-theme="dark"] .tag.dy { background:#2C2C34; color:#C6C6D0; }
 
   .acct-p { font-size: 14.5px; color: var(--ink-2); margin: 0 0 14px; line-height: 1.7; }
-
-  .ev {
-    background: var(--card-2); border-radius: 12px; padding: 13px 15px; margin-bottom: 14px;
-    font-size: 13.5px; line-height: 1.75;
-  }
+  .ev { background: var(--card-2); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; font-size: 13.5px; line-height: 1.75; }
   .ev .t { font-weight: 600; }
   .ev .d { font-family: var(--fm); font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 13px; }
   .ev .hot { color: var(--red); font-weight: 700; }
-
   .use { font-size: 15px; line-height: 1.8; margin: 0; }
-  .use-l {
-    display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--red-ink);
-    background: var(--red-soft); border-radius: 6px; padding: 2px 8px; margin-right: 7px;
-    vertical-align: 2px;
-  }
-
-  /* ── 链接按钮（要显眼） ──────────── */
+  .use-l { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--red-ink); background: var(--red-soft); border-radius: 6px; padding: 2px 9px; margin-right: 7px; vertical-align: 2px; }
 
   .go {
-    display: inline-flex; align-items: center; gap: 7px;
-    margin-top: 15px; padding: 10px 18px 10px 15px;
-    background: var(--red); color: #fff; border-radius: 100px;
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
+    padding: 10px 19px 10px 16px; background: var(--red); color: #fff; border-radius: 100px;
     font-size: 14px; font-weight: 600; text-decoration: none;
-    box-shadow: 0 2px 10px rgba(255,36,66,.28);
-    transition: transform .12s ease, box-shadow .12s ease;
+    box-shadow: 0 2px 10px rgba(255,36,66,.28); transition: transform .12s ease, box-shadow .12s ease;
   }
   .go:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,36,66,.36); }
   .go:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-  .go .ic { font-size: 15px; line-height: 1; }
-  .go .ar { font-weight: 400; opacity: .85; }
   .go.plain { background: var(--card-2); color: var(--ink); box-shadow: none; border: 1px solid var(--hair); }
-  .go.plain:hover { box-shadow: 0 2px 10px rgba(20,20,30,.08); }
+  .go-note { font-size: 12px; color: var(--muted); margin: 9px 0 0; }
 
-  .go-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+  /* ══ 表格 / 公式 / 周计划 ══ */
 
-  /* ── 表格 ───────────────────────── */
-
-  .scroll { overflow-x: auto; margin: 4px 0 0; }
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 500px; }
-  th {
-    text-align: left; font-size: 12.5px; font-weight: 600; color: var(--muted);
-    padding: 0 12px 10px 0; border-bottom: 1.5px solid var(--hair);
-  }
-  td { padding: 13px 12px 13px 0; border-bottom: 1px solid var(--hair); vertical-align: top; line-height: 1.65; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+  th { text-align: left; font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 0 14px 11px 0; border-bottom: 1.5px solid var(--hair); }
+  td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--hair); vertical-align: top; line-height: 1.65; }
   tr:last-child td { border-bottom: none; }
   td:first-child { font-weight: 600; white-space: nowrap; }
   td.p { font-family: var(--fm); color: var(--red); font-weight: 700; white-space: nowrap; }
 
-  /* ── 公式条 ─────────────────────── */
-
-  .fml { background: var(--card-2); border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; }
-  .fml b { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 5px; line-height: 1.6; }
+  .fmls { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px,1fr)); gap: 12px; }
+  .fml { background: var(--card-2); border-radius: 13px; padding: 16px 18px; }
+  .fml b { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.6; }
   .fml span { font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
 
-  /* ── 周计划 ─────────────────────── */
-
-  .wks { display: grid; grid-template-columns: repeat(auto-fit, minmax(196px,1fr)); gap: 12px; }
-  .wk { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 19px 18px; }
-  .wk .w {
-    display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff;
-    background: var(--red); border-radius: 100px; padding: 3px 11px; margin-bottom: 11px;
-  }
-  .wk b { display: block; font-size: 15px; font-weight: 700; margin-bottom: 7px; line-height: 1.45; }
+  .wks { display: grid; grid-template-columns: repeat(auto-fit, minmax(238px,1fr)); gap: 14px; }
+  .wk { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 22px 21px; }
+  .wk .w { display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--red); border-radius: 100px; padding: 3px 12px; margin-bottom: 12px; }
+  .wk b { display: block; font-size: 15.5px; font-weight: 700; margin-bottom: 8px; line-height: 1.45; }
   .wk p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; margin: 0; }
 
-  /* ── 页脚 ───────────────────────── */
-
-  footer {
-    margin-top: 40px; background: var(--card); border-radius: 18px;
-    box-shadow: var(--shadow); padding: 24px 24px 26px;
-    font-size: 13.5px; line-height: 1.8; color: var(--ink-2);
-  }
+  footer { margin-top: 48px; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 28px 30px 30px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
   footer h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 0 0 10px; }
-  footer p { margin-bottom: 13px; }
+  footer h4 + p { margin-bottom: 16px; }
+  footer p { max-width: 88ch; }
 
+  @media (max-width: 900px) { .accts { grid-template-columns: 1fr; } }
   @media (max-width: 560px) {
-    .wrap { padding: 0 12px 72px; }
-    .top { padding: 28px 20px 24px; }
-    .box, .acct, footer { padding: 20px 18px; }
+    .wrap { padding: 0 14px 80px; }
+    .top { padding: 30px 20px 26px; border-radius: 20px; }
+    .box, .acct, footer, .toc { padding: 22px 18px; }
+    .figs { grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .note-t { font-size: 13px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -274,32 +265,37 @@
     </div>
   </header>
 
-  <section>
-    <div class="sec-h"><span class="dot"></span><h2>先把主阵地定了</h2></div>
+  <nav class="toc">
+    <div class="toc-h"><b>这份册子讲什么</b><span>点任意一块直接跳过去</span></div>
+    <div class="toc-grid">
+      <a class="toc-i" href="#s1"><span class="n">PART 01</span><span class="t">先把主阵地定了</span><span class="d">为什么是小红书打主场、抖音只发切片，以及一个人用脚投票的证据</span></a>
+      <a class="toc-i" href="#s2"><span class="n">PART 02</span><span class="t">同样是日更，差在哪</span><span class="d">三张笔记卡对照：坚持了 915 天不如发对一篇</span></a>
+      <a class="toc-i" href="#s3"><span class="n">PART 03</span><span class="t">账号库 · 四档</span><span class="d">21 张账号卡，贴身对标 / 打法样板 / 只看叙事 / 打法天花板</span></a>
+      <a class="toc-i" href="#s4"><span class="n">PART 04</span><span class="t">内容怎么做</span><span class="d">身份杠杆、四类内容配比、六条能直接填的标题公式</span></a>
+      <a class="toc-i" href="#s5"><span class="n">PART 05</span><span class="t">第一个月怎么动</span><span class="d">四周动作清单，每周产出不超过业余时间</span></a>
+      <a class="toc-i" href="#s6"><span class="n">附录</span><span class="t">数据说明与纠错</span><span class="d">哪些数字实测、哪些没取到、哪几处资料是错的</span></a>
+    </div>
+  </nav>
+
+  <!-- ══════ PART 01 ══════ -->
+  <section id="s1">
+    <div class="sec-h">
+      <div class="bar"><span class="chip">PART 01</span><span class="rule"></span></div>
+      <h2>先把主阵地定了</h2>
+      <p class="sub">平台选择不是偏好问题，是人群摆在那儿</p>
+    </div>
 
     <div class="box">
-      <p>小红书做主场，抖音只发切片。这不是偏好，是人群摆在那儿：小红书跑步人群女性占 <span class="num">72%</span>，抖音的马拉松内容女性只占 <span class="num">48.1%</span>。同一条晨跑视频，在小红书面对的是"我也想跑"的参与者，在抖音面对的是看热闹的观众。</p>
+      <p>小红书做主场，抖音只发切片。小红书跑步人群女性占 <span class="num">72%</span>，抖音的马拉松内容女性只占 <span class="num">48.1%</span>。同一条晨跑视频，在小红书面对的是"我也想跑"的参与者，在抖音面对的是看热闹的观众。</p>
       <p>更直接的证据是一个人的选择。<strong>董杭杭</strong>——芭蕾舞者转模特转六大满贯跑者——她的抖音两年净掉 <span class="num">4.4</span> 万粉，同期把日更阵地挪到了小红书，那边一直更到 2026-08-29。一个有资源有故事的人用脚投票，比任何分析都实在。</p>
-      <p><span class="mark">2026 年的平台风向也站在这一边。</span>《2026 五大平台 KOL 粉丝分析研究报告》里，小红书的运动健身、生活记录类目"持续扩容"，内容消费正从"种草"转向"生活方式分享"；抖音那边，生活记录已超越幽默搞笑成为粉丝贡献度最高的领域。同一份报告点名的小红书跑步案例，就是下面第三档里的爱跑步的李老师——记住她靠的词：<strong>活人感</strong>。</p>
+      <p><span class="mark">2026 年的平台风向也站在这一边。</span>《2026 五大平台 KOL 粉丝分析研究报告》里，小红书的运动健身、生活记录类目"持续扩容"，内容消费正从"种草"转向"生活方式分享"；抖音那边，生活记录已超越幽默搞笑成为粉丝贡献度最高的领域。同一份报告点名的小红书跑步案例，就是第三档里的爱跑步的李老师——记住她靠的那个词：<strong>活人感</strong>。</p>
     </div>
 
     <div class="facts" style="margin-top:14px">
-      <div class="fact">
-        <b>72%</b><span>小红书跑步人群里的女性占比，核心年龄 26–30 岁占 32%</span>
-        <em>2026 小红书跑步场景营销指南</em>
-      </div>
-      <div class="fact">
-        <b>21%</b><span>运动健身在小红书 2025 年收藏量 TOP2000 笔记中的占比，排第一</span>
-        <em>新榜 2025 年度复盘</em>
-      </div>
-      <div class="fact">
-        <b>50%+</b><span>小红书 00 后与 95 后合计占比，是最年轻的内容平台</span>
-        <em>2026 五大平台 KOL 粉丝分析研究报告</em>
-      </div>
-      <div class="fact">
-        <b>75%</b><span>跑量在 5 公里以内的大众跑者比例（3–5km 占 44.9%，3km 内占 30.9%）</span>
-        <em>2025 Z 世代运动兴趣圈层报告</em>
-      </div>
+      <div class="fact"><b>72%</b><span>小红书跑步人群里的女性占比，核心年龄 26–30 岁占 32%</span><em>2026 小红书跑步场景营销指南</em></div>
+      <div class="fact"><b>21%</b><span>运动健身在小红书 2025 年收藏量 TOP2000 笔记中的占比，排第一</span><em>新榜 2025 年度复盘</em></div>
+      <div class="fact"><b>50%+</b><span>小红书 00 后与 95 后合计占比，是最年轻的内容平台</span><em>2026 五大平台 KOL 粉丝分析报告</em></div>
+      <div class="fact"><b>75%</b><span>跑量在 5 公里以内的大众跑者比例（3–5km 占 44.9%，3km 内占 30.9%）</span><em>2025 Z 世代运动兴趣圈层报告</em></div>
     </div>
 
     <div class="box" style="margin-top:14px">
@@ -307,286 +303,443 @@
     </div>
   </section>
 
-  <section>
-    <div class="sec-h"><span class="dot"></span><h2>账号库</h2></div>
-
-    <div class="box">
-      <p>档位按"现在能不能照着做"分，不是按粉丝量。第一档是同阶段的人，动作可以整套搬；第二档量级已经拉开，抄的是结构和公式；第三档人设底座复制不了，只看叙事怎么搭。最后一档是打法的天花板，价值不比正面案例低。</p>
-      <p class="go-note">说明：小红书账号点按钮进主页；抖音有三个账号只拿到抖音号没拿到主页 ID，按钮会跳到站内搜索页，落地后点第一个结果即可。</p>
+  <!-- ══════ PART 02 ══════ -->
+  <section id="s2">
+    <div class="sec-h">
+      <div class="bar"><span class="chip">PART 02</span><span class="rule"></span></div>
+      <h2>同样是日更，差在哪</h2>
+      <p class="sub">三张笔记卡摆一起，比读一百字有用</p>
     </div>
 
-    <!-- 第一档 -->
-    <div class="tier">
-      <div class="tier-h"><b>🌱 第一档 · 贴身对标</b><span>同阶段素人，打法可以整套搬</span></div>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">玲子和步少</span><span class="tag xhs">小红书</span><span class="tag f">16,344 粉</span><span class="tag">女 · 40 岁</span></div>
-        <p class="acct-p">四十岁，儿子十八岁后赴日陪读。live 实拍图配一句话正文，其余全靠话题标签。</p>
-        <div class="ev">
-          <div class="t">《四十岁去跑步—五公里打卡》<span class="d">2026-08-10</span></div>
-          <div class="d"><span class="hot">2722 赞</span> · 760 评 · 267 藏 · 184 转</div>
-          <div class="d">正文全文只有一句：「38度的浙江早上还是挺凉快的」</div>
+    <div class="figs">
+      <article class="note">
+        <div class="note-cv"><span class="cv-tag">纯数据</span>
+          <svg viewBox="0 0 300 400" role="img" aria-label="封面示意：只有天数和公里数，画面里没有人">
+            <rect class="fbg" width="300" height="400"/>
+            <text class="tm fm2" x="150" y="196" text-anchor="middle" font-size="30">153day</text>
+            <text class="tb fm2" x="150" y="230" text-anchor="middle" font-size="16">晨跑 5.0 公里</text>
+          </svg>
         </div>
-        <p class="use"><span class="use-l">照抄</span>把真实身份写进标题，然后真人出镜。那 760 条评论几乎全在问"明明只有20岁""眼下一点细纹没有怎么做到的""姐妹内衣是哪一款"——评论区自己长出来了，她一个字都没多写。<span class="mark">零文案门槛，只要敢出镜。</span></p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/5a6fbbba4eacab654c5cdd78" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的主页<span class="ar">→</span></a>
+        <div class="note-b">
+          <p class="note-t">153day,晨跑5.0公里</p>
+          <p class="note-a">采言 · 74 粉 · 日更 153 天</p>
+          <div class="note-s"><span>赞 <b>5</b></span><span>评 <b>1</b></span></div>
+        </div>
       </article>
 
-      <article class="acct">
-        <div class="acct-h"><span class="nm">苏映澄</span><span class="tag xhs">小红书</span><span class="tag f">566 粉</span><span class="tag">女 · 零基础</span></div>
-        <p class="acct-p">简介写着"向内求，学习跑步+轻微力量训练的普通人，于5月22号开始慢跑，零基础，听劝"。起步时间明确，姿态放得很低。</p>
-        <div class="ev">
-          <div class="t">《夜跑5km，再慢也要坚持跑下去，跑碎懒惰》<span class="d">2026-07-15</span></div>
-          <div class="d"><span class="hot">166 赞</span> · 53 评 · 18 藏</div>
-          <div class="d">在"素人跑步""跑步 记录 女生"两个关键词下都进了前 20</div>
+      <article class="note">
+        <div class="note-cv"><span class="cv-tag">数据五件套</span>
+          <svg viewBox="0 0 300 400" role="img" aria-label="封面示意：配速心率步频出门时间气温五项数据排成一列">
+            <rect class="fbg" width="300" height="400"/>
+            <g class="tb fi" font-size="15">
+              <text x="34" y="118">配速</text><text x="266" y="118" text-anchor="end">7&#39;25&quot;</text>
+              <text x="34" y="164">心率</text><text x="266" y="164" text-anchor="end">142</text>
+              <text x="34" y="210">步频</text><text x="266" y="210" text-anchor="end">178</text>
+              <text x="34" y="256">出门</text><text x="266" y="256" text-anchor="end">06:16</text>
+              <text x="34" y="302">气温</text><text x="266" y="302" text-anchor="end">25℃</text>
+            </g>
+            <g class="sh" stroke-width="1">
+              <line x1="34" y1="134" x2="266" y2="134"/><line x1="34" y1="180" x2="266" y2="180"/>
+              <line x1="34" y1="226" x2="266" y2="226"/><line x1="34" y1="272" x2="266" y2="272"/>
+            </g>
+          </svg>
         </div>
-        <p class="use"><span class="use-l">照抄</span>整份调研里画像最接近的一个：女性、零基础、明确写出自己哪天开始跑。标题公式是距离加一句态度金句（"跑碎懒惰"），正文门槛极低，情绪浓度靠一个动词撑起来。<strong>"听劝"两个字是钩子</strong>——把姿态放低，评论区才有人愿意教你。</p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/669faded0000000024020a03" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的主页<span class="ar">→</span></a>
+        <div class="note-b">
+          <p class="note-t">跑步打卡D915｜8.29 控制心率慢跑8公里</p>
+          <p class="note-a">爱跑步的婷姐 · 1千+ 粉 · 日更 915 天</p>
+          <div class="note-s"><span>赞 <b>15</b></span><span>评 <b>2</b></span></div>
+        </div>
       </article>
 
-      <article class="acct">
-        <div class="acct-h"><span class="nm">一颗减脂霞</span><span class="tag xhs">小红书</span><span class="tag f">755 粉</span><span class="tag">零粉起号样本</span></div>
-        <p class="acct-p">00 后打工人，注册后第一篇就是 Day1 开局宣告。邻赛道，但回答的正是"第一篇该怎么写"。</p>
-        <div class="ev">
-          <div class="t">《Day1｜新人博主的第一天🔄，勇闯减肥赛道》<span class="d">2026-06-23</span></div>
-          <div class="d"><span class="hot">508 赞</span> · 246 评 · 170 藏 · 55 转</div>
-          <div class="d">发这篇时账号零粉，注册不到两个月</div>
+      <article class="note hit">
+        <div class="note-cv"><span class="cv-tag">周年总结</span>
+          <svg viewBox="0 0 300 400" role="img" aria-label="封面示意：一年跑量的大数字，下方是十条变化的列表">
+            <rect class="fbg" width="300" height="400"/>
+            <text class="tb fm2" x="150" y="112" text-anchor="middle" font-size="17">跑步第一年</text>
+            <text class="tb fr" x="150" y="200" text-anchor="middle" font-size="74" font-weight="700">1112</text>
+            <text class="tb fi2" x="150" y="230" text-anchor="middle" font-size="16">公里 · 体重 &#8722;10 斤</text>
+            <g class="fh">
+              <rect x="52" y="272" width="196" height="8" rx="4"/><rect x="52" y="292" width="170" height="8" rx="4"/>
+              <rect x="52" y="312" width="186" height="8" rx="4"/><rect x="52" y="332" width="142" height="8" rx="4"/>
+            </g>
+            <text class="tb fm2" x="150" y="372" text-anchor="middle" font-size="15">总结十点变化</text>
+          </svg>
         </div>
-        <p class="use"><span class="use-l">照抄</span>整个正文模板：身份一句话（高食欲00后打工人）→ 数字锚点（初始 133.2，目标 98）→ 当日执行清单 → 方法宣告 → 求陪伴的话（"可贴贴｜奔奔"）→ 10 个垂类标签。换成跑步版就是初始配速和目标首个 5km。<span class="mark">零粉能拿 246 条评论，靠的是公开承诺加上求陪伴。</span></p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/6a1fa65c000000000800a801" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的主页<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">竖心悦Joyyy</span><span class="tag xhs">小红书</span><span class="tag f">3,609 粉</span><span class="tag">女 · 上班族</span></div>
-        <p class="acct-p">港企 9 点上班，跑 5 公里再上班的时间管理叙事。</p>
-        <div class="ev">
-          <div class="t">《5km晨跑| 🇭🇰港企｜9点上班早起能做多少事》<span class="d">2024-09-02</span></div>
-          <div class="d"><span class="hot">2487 赞</span> · 71 评 · 736 藏</div>
-          <div class="d">两年后搜"早起 跑步 上班族"仍在前排，长尾极稳</div>
+        <div class="note-b">
+          <p class="note-t">坚持规律跑步第一年，总结十点变化</p>
+          <p class="note-a">满元棠 · 1001 粉 · 就这一篇</p>
+          <div class="note-s"><span>赞 <b>271</b></span><span>藏 <b>109</b></span></div>
         </div>
-        <p class="use"><span class="use-l">照抄</span>正文三段式：动机清单（减肥／变壮／抵抗力／自律）→ 感受型收益（"跑步让我情绪更稳定""能见到太阳吃到热乎的早餐"）→ 自我喊话（"希望自己坚持住"）。不写教程写感受，评论区才有人接话。笔记是 2024 年的，套路照用，数据别引。</p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/5fcb92e0000000000100b8f9" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的主页<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">艾艾伊就喜欢夸自己</span><span class="tag xhs">小红书</span><span class="tag f">98 粉</span><span class="tag">女 · 自夸人设</span></div>
-        <p class="acct-p">五点跑步、八点上班。账号名本身就是人设。</p>
-        <div class="ev">
-          <div class="t">《五点跑步🏃‍♀️八点上班😇我越来越牛👍》<span class="d">2025-08-20</span></div>
-          <div class="d"><span class="hot">530 赞</span> · 188 评 · 58 藏</div>
-          <div class="d">98 粉丝拿到 530 赞，评论占点赞的 35%</div>
-        </div>
-        <p class="use"><span class="use-l">照抄</span>没成绩时最讨巧的解法：不晒成绩晒态度。互动结构偏评论——围观的人来夸、也有人来杠，正好服务"影响同好、建圈子"。<strong>98 个粉丝这个量级，是真实起点的样子。</strong></p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/5d1608cd000000001002e8e1" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的主页<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">小刘爱跑步</span><span class="tag dy">抖音</span><span class="tag f">5,489 粉</span><span class="tag">女 · 大学生</span></div>
-        <p class="acct-p">成都酒店管理专业准大四生。大二开始跑，首半马 1:50 提到 1:34，2026 年 3 月跑完首个全马 3:27。</p>
-        <div class="ev">
-          <div class="t">置顶长文《用热爱对抗不理解，这是我的跑步人生》<span class="d">416 赞</span></div>
-          <div class="d">主页实测 2026-08-30：关注 447 · 粉丝 5,489 · 获赞 35.3 万</div>
-          <div class="d">赞粉比 <span class="hot">64:1</span> —— 有流量，转粉不行</div>
-        </div>
-        <p class="use"><span class="use-l">照抄</span>置顶长文的结构：起点低（没穿过贵跑鞋）→ 成绩时间轴 → 跑步改变了什么 → 回应父母的不理解 → 价值观收尾。省吃俭用跑马、和好友拼车拼房这类细节自曝，是建立真实感最便宜的手法。<span class="mark">但要吸取她的教训</span>：获赞 35 万粉丝只有 5 千，主页缺一个"为什么要关注你"的理由。</p>
-        <a class="go" href="https://www.douyin.com/user/MS4wLjABAAAARsons8_43xBQ4rLs6-m5AcSv4KtoEyIOnkohQJSb5jU" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的抖音主页<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">白松露和牛</span><span class="tag xhs">小红书</span><span class="tag f">690 粉</span><span class="tag w">男号 · 只看这一条</span></div>
-        <p class="acct-p">不是人设号，是一条笔记的样本——但这条笔记的机制值得每周用一次。</p>
-        <div class="ev">
-          <div class="t">《工作日一大早跑步的人都是什么工作啊》<span class="d">2025-09-27</span></div>
-          <div class="d">669 赞 · <span class="hot">870 评</span> · 156 藏</div>
-          <div class="d">评论超过点赞，也超过粉丝数</div>
-        </div>
-        <p class="use"><span class="use-l">照抄</span>一句好奇提问就把跑步同好全炸出来了。冷启动期每周发一条"向圈子提问"的笔记，是攒评论区最便宜的方式，零制作成本。同类还有「说说你们跑步后身体的变化有哪些！」280 赞 408 评。</p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/60be3879000000000100ba35" target="_blank" rel="noopener"><span class="ic">🔗</span>点开这条笔记的作者<span class="ar">→</span></a>
       </article>
     </div>
 
-    <!-- 第二档 -->
-    <div class="tier">
-      <div class="tier-h"><b>📐 第二档 · 打法样板</b><span>量级已拉开，抄结构和公式，不抄体量预期</span></div>
+    <p class="cap">三张都是示意图：标题、粉丝数、互动数是 2026-08-30 实测的真实数据，封面按各自的实际排版结构画的，不是原图。中间和右边同在 1 千粉量级，一个日更了 915 天拿 15 赞，一个只发这一篇拿 271 赞、109 收藏。<strong>决定数据的是选题类型，不是坚持天数</strong>——日更是必要的素材积累，但拿结果的是里程碑总结那一类。</p>
 
-      <article class="acct">
-        <div class="acct-h"><span class="nm">满元棠</span><span class="tag xhs">小红书</span><span class="tag f">1,001 粉</span><span class="tag w">男号 · 意大利</span></div>
-        <p class="acct-p">跑步一周年的总结长图文，用具体数字盘点身体和心态的变化。人不对版，但这个体裁必须学。</p>
-        <div class="ev">
-          <div class="t">《坚持规律跑步第一年，总结十点变化》<span class="d">2026-05-17</span></div>
-          <div class="d"><span class="hot">271 赞</span> · 109 藏 · 90 评 —— 收藏是点赞的 40%</div>
-          <div class="d">数字锚点：一年 1112 公里、体重降 10 斤</div>
-        </div>
-        <p class="use"><span class="use-l">学体裁</span>收藏比高说明被当干货存了。标题公式是时间周期加"总结N点变化"，正文全靠具体数字撑。<span class="mark">这是流水打卡账号的固定爆点位</span>——从第一天就开始攒数据，第 100 天、半年、一年各发一篇，中间的日常流水才有意义。</p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/5c332163000000000601be8e" target="_blank" rel="noopener"><span class="ic">🔗</span>点开主页看这篇<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">卡皮巴拉爱跑步（溜达版）</span><span class="tag xhs">小红书</span><span class="tag f">57 粉</span><span class="tag w">男号 · 学选题</span></div>
-        <p class="acct-p">57 个粉丝，一条笔记 231 赞 202 评。选题自带悬念的极端样本。</p>
-        <div class="ev">
-          <div class="t">《5km连续跑100天，身体会发生什么变化？》<span class="d">2025-05-16</span></div>
-          <div class="d"><span class="hot">231 赞</span> · 202 评 —— 单篇点赞是粉丝数的 4 倍</div>
-        </div>
-        <p class="use"><span class="use-l">学选题</span>"连续X天 + 身体会怎样"的疑问句企划，自带悬念和进度条，评论区变成围观打卡现场。新号冷启动立一个 100 天 flag，比泛泛记录更容易让人点关注追更。</p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/59904c2b6a6a690b10cf56d5" target="_blank" rel="noopener"><span class="ic">🔗</span>点开主页<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">小碗爱养生</span><span class="tag xhs">小红书</span><span class="tag f">33,740 粉</span><span class="tag">女 · 00 后</span></div>
-        <p class="acct-p">邻赛道，但量级最贴近新号。"脾胃差、气血虚的脆皮00后，花半年时间养生"。</p>
-        <div class="ev">
-          <div class="t">《00后女生养脾胃 补气血的一天都干啥》<span class="d">2025-07</span></div>
-          <div class="d">两条置顶各 <span class="hot">4 万赞</span>；10 天从 3,247 粉涨到 2 万+</div>
-          <div class="d">爆发后日常帖回落到几十到几百赞 —— 真实节奏</div>
-        </div>
-        <p class="use"><span class="use-l">抄结构</span>把老干货装进个人晨间 vlog，换成"早起跑步 vlog + 健康知识字幕"直接成立。还有个动作值得学：在冷门细分里占位（她做的是"养生发糕"），大词拼不过就找小词。<strong>模仿她的人也做出了 1.4 万赞</strong>，说明这套打法本身可复制。</p>
-        <a class="go plain" href="https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E7%A2%97%E7%88%B1%E5%85%BB%E7%94%9F" target="_blank" rel="noopener"><span class="ic">🔍</span>在小红书搜「小碗爱养生」<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">爱吃香菜✨</span><span class="tag xhs">小红书</span><span class="tag f">83,623 粉</span><span class="tag">女 · 日更</span></div>
-        <p class="acct-p">减脂跟练日更号，每篇只讲一个部位。爆文率 86.21%，靠的是一套模板。</p>
-        <div class="ev">
-          <div class="t">《带妹妹挑战暑假15天瘦腿Day4！大小腿都瘦了！》<span class="d">2026-07-29</span></div>
-          <div class="d"><span class="hot">10 万+ 赞</span>；《魔鬼版瘦小腿！小腿已➖8cm！》5.5 万赞</div>
-          <div class="d">最新发布 2026-08-28，日更在轨</div>
-        </div>
-        <p class="use"><span class="use-l">抄结构</span>四个统一支撑日更：封面统一模板（前后对比）、视频结构固定（效果展示→之前的样子→效果强化→方法）、标题公式化（数字+效果+部位）、前 10-15 秒复用旧素材。跑步版就是统一的数据卡封面、固定的记录结构、"第N周／配速／变化"的标题公式。抄方法，不抄她的商单节奏。</p>
-        <a class="go plain" href="https://www.xiaohongshu.com/search_result?keyword=%E7%88%B1%E5%90%83%E9%A6%99%E8%8F%9C" target="_blank" rel="noopener"><span class="ic">🔍</span>在小红书搜「爱吃香菜」<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">冷冷不冷</span><span class="tag dy">抖音</span><span class="tag f">84.4 万粉</span><span class="tag">女 · 云南</span></div>
-        <p class="acct-p">女生跑步和日常训练的短 vlog，甜妹陪伴感人设。粉丝喊她"冷冷姐"。</p>
-        <div class="ev">
-          <div class="t">《我想让你练，你想让我恋？》<span class="d">2026-07-19</span></div>
-          <div class="d">视频只有 <strong>24 秒</strong>：<span class="hot">10.7 万赞</span> · 2640 评 · 1 万藏 · 4107 转</div>
-          <div class="d">主页实测 2026-08-30：84.4 万粉 · 获赞 1359.7 万 · 作品 258</div>
-        </div>
-        <p class="use"><span class="use-l">抄互动</span>24 秒的训练片段就能承载 10 万赞——不需要长内容和剪辑功底，真实的操场跑道加上状态就够。更值得抄的是她怎么养评论区：标题埋谐音梗、逐条回评、粉丝把评论区当树洞用（有人来报喜"冷冷姐我中考上岸了考了723"拿了 454 赞）。<span class="mark">这正是"建圈子"的具体做法。</span>她简介挂了装备微信号，那一层不用抄。</p>
-        <a class="go" href="https://www.douyin.com/user/MS4wLjABAAAAPB_iWod5D0N6yG8y9NnLyFrDGdXg44IQL8Z0a9CVY3o" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的抖音主页<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">野不出🐽</span><span class="tag xhs">小红书</span><span class="tag f">8,606 粉</span><span class="tag">女 · 同城地标</span></div>
-        <p class="acct-p">城市地标晨跑 vlog，一条跑道一篇——江滩、东湖挨个跑。</p>
-        <div class="ev">
-          <div class="t">《VLOG｜晨跑5KM 清晨的一切都充满生命力》<span class="d">2025-06-24</span></div>
-          <div class="d">620 赞 · 77 评；《打卡汉口江滩跑道》84 赞 · 35 评</div>
-          <div class="d">量级不大，但来的人都在同一个城市</div>
-        </div>
-        <p class="use"><span class="use-l">抄选题</span>把自己城市的跑道公园当选题库。同城标签聚来的是能约着一起跑的人——想从线上影响力走到真的圈子，这是那座桥。</p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/59efdfc04eacab53e15845d6" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的主页<span class="ar">→</span></a>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">SmallLee.🌰</span><span class="tag xhs">小红书</span><span class="tag f">372 粉</span><span class="tag">女 · 玩梗</span></div>
-        <p class="acct-p">夜跑打卡，简介写"🏃半马 全马至今无成绩选手"——自嘲写进简介里。</p>
-        <div class="ev">
-          <div class="t">《夜跑Day.12 5km ｜何以解心率 只能摘手表》<span class="d">2025-05-27</span></div>
-          <div class="d"><span class="hot">362 赞</span> · 129 评 —— 评论占点赞 36%</div>
-        </div>
-        <p class="use"><span class="use-l">抄标题</span>把"何以解忧"改成"何以解心率"，枯燥的数据贴立刻有了性格。<span class="mark">新手压不住心率这种不完美，正是互动点</span>，不用藏着。</p>
-        <a class="go" href="https://www.xiaohongshu.com/user/profile/58d1347e6a6a6931c8b29c30" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的主页<span class="ar">→</span></a>
-      </article>
+    <div class="box" style="margin-top:22px">
+      <h3><span class="n">再看</span>粉丝不到 850，照样拿几百赞</h3>
+      <p>下面这三个号加起来不到 <span class="num">850</span> 个粉丝。共同点是选题自带钩子——一个立了进度条，一个抛了问题，一个亮了态度，都不需要成绩、不需要剪辑。平台说把一半以上流量分给千粉以下账号，这就是那句话在数据上的样子。</p>
     </div>
 
-    <!-- 第三档 -->
-    <div class="tier">
-      <div class="tier-h"><b>🏔 第三档 · 只看叙事</b><span>人设底座复制不了，看他们怎么把故事讲成连续剧</span></div>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">爱跑步的李老师</span><span class="tag dy">抖音 285 万</span><span class="tag xhs">小红书在涨</span><span class="tag">女</span></div>
-        <p class="acct-p">一头绿发，被 2026 年的平台报告点名为小红书跑步女神。她是这份册子里唯一一个"官方报告认证"的案例。</p>
-        <div class="ev">
-          <div class="t">《2026 五大平台 KOL 粉丝分析研究报告》原文</div>
-          <div class="d">"小红书的 @爱跑步的李老师，以一头绿发和<span class="hot">'活人感'</span>十足的跑步、生活内容，成为跑步女神"</div>
-          <div class="d">抖音端 285 万（2025-01）／270.3 万（2024-09 抖音官方报告）</div>
+    <div class="figs" style="margin-top:14px">
+      <article class="note hit">
+        <div class="note-cv"><span class="cv-tag">疑问句企划</span>
+          <svg viewBox="0 0 300 400" role="img" aria-label="封面示意：100天进度条加疑问句标题">
+            <rect class="fbg" width="300" height="400"/>
+            <text class="tb fr" x="150" y="138" text-anchor="middle" font-size="60" font-weight="700">100</text>
+            <text class="tb fm2" x="150" y="168" text-anchor="middle" font-size="16">天 · 每天 5km</text>
+            <rect class="fh" x="40" y="200" width="220" height="10" rx="5"/>
+            <rect class="fr" x="40" y="200" width="220" height="10" rx="5"/>
+            <text class="tb fi" x="150" y="272" text-anchor="middle" font-size="19">身体会发生</text>
+            <text class="tb fi" x="150" y="300" text-anchor="middle" font-size="19">什么变化？</text>
+          </svg>
         </div>
-        <p class="use"><span class="use-l">看两点</span>第一是<strong>标志性外形</strong>：一头绿发让她在信息流里一眼可辨，素人版可以是固定的一件衣服、一顶帽子、一条固定路线。第二是报告用的那个词——"活人感"。这不是玄学，指的是敢露不完美、敢接话、敢有情绪。<span class="mark">2026 年平台奖励的就是这个。</span></p>
-        <a class="go plain" href="https://www.douyin.com/search/%E7%88%B1%E8%B7%91%E6%AD%A5%E7%9A%84%E6%9D%8E%E8%80%81%E5%B8%88" target="_blank" rel="noopener"><span class="ic">🔍</span>在抖音搜「爱跑步的李老师」<span class="ar">→</span></a>
-        <p class="go-note">这个没拿到主页 ID，按钮跳站内搜索，落地点第一个结果。</p>
+        <div class="note-b">
+          <p class="note-t">5km连续跑100天，身体会发生什么变化？</p>
+          <p class="note-a">卡皮巴拉爱跑步 · 57 粉</p>
+          <div class="note-s"><span>赞 <b>231</b></span><span>评 <b>202</b></span></div>
+          <p class="note-v">单篇点赞是粉丝数的 4 倍</p>
+        </div>
       </article>
 
-      <article class="acct">
-        <div class="acct-h"><span class="nm">董杭杭</span><span class="tag dy">抖音 33.4 万</span><span class="tag xhs">小红书 27.7 万</span><span class="tag">女</span></div>
-        <p class="acct-p">芭蕾舞者 → 183cm 模特 → 马拉松六大满贯七星跑者 → 2025 年转铁三。上海。</p>
-        <div class="ev">
-          <div class="t">《此条视频建议饭后观看。现在脚越来越变形了…》<span class="d">2023-08-26</span></div>
-          <div class="d"><span class="hot">6497 赞</span> · 507 评 · 920 转</div>
-          <div class="d">脚部伤痛的真实记录，是她互动最高的作品之一</div>
+      <article class="note hit">
+        <div class="note-cv"><span class="cv-tag">向圈子提问</span>
+          <svg viewBox="0 0 300 400" role="img" aria-label="封面示意：一句提问配一个大问号">
+            <rect class="fbg" width="300" height="400"/>
+            <text class="tb fi" x="150" y="152" text-anchor="middle" font-size="20">工作日一大早</text>
+            <text class="tb fi" x="150" y="184" text-anchor="middle" font-size="20">跑步的人</text>
+            <text class="tb fi" x="150" y="216" text-anchor="middle" font-size="20">都是什么工作啊</text>
+            <rect class="frs" x="110" y="252" width="80" height="80" rx="18"/>
+            <text class="tb fri" x="150" y="318" text-anchor="middle" font-size="60" font-weight="700">?</text>
+          </svg>
         </div>
-        <p class="use"><span class="use-l">看叙事</span>身份转变的连续剧：把"我是谁、跑步怎么改变我"讲成一条十年故事线。素人版是"普通上班族→跑者"，同样成立。第二是赛事节点当里程碑做，平移成首个 5km、首个 10km、首半马的连载。第三是<strong>不完美真实</strong>——脚变形的视频比精修大片更抓人，这一点不需要任何资源。</p>
-        <a class="go" href="https://www.douyin.com/user/MS4wLjABAAAAehGLqEJ9pzfR_Qfr9sf7Hpr1zowbGmBJtsw6KBH0ddo" target="_blank" rel="noopener"><span class="ic">🔗</span>点开她的抖音主页<span class="ar">→</span></a>
+        <div class="note-b">
+          <p class="note-t">工作日一大早跑步的人都是什么工作啊</p>
+          <p class="note-a">白松露和牛 · 690 粉</p>
+          <div class="note-s"><span>赞 <b>669</b></span><span>评 <b>870</b></span></div>
+          <p class="note-v">评论数超过点赞，也超过粉丝数</p>
+        </div>
       </article>
 
-      <article class="acct">
-        <div class="acct-h"><span class="nm">沈乌贼</span><span class="tag dy">抖音 24.4 万</span><span class="tag">多平台矩阵</span></div>
-        <p class="acct-p">2016 年跑步减肥起家，186 斤跑到 146 斤，一年绕西湖 160 圈。六星跑者，巴黎奥运马拉松大众组。</p>
-        <div class="ev">
-          <div class="t">跑团口号「别等了，没必要」</div>
-          <div class="d">沉淀成跑团名 + 官方号 + 胸前 slogan + 文章固定收尾</div>
-          <div class="d">代表作是自嘲式赛记：《"我，沈乌贼，跟基普乔格是同事关系"》</div>
+      <article class="note hit">
+        <div class="note-cv"><span class="cv-tag">自夸人设</span>
+          <svg viewBox="0 0 300 400" role="img" aria-label="封面示意：五点跑步八点上班的时间对照">
+            <rect class="fbg" width="300" height="400"/>
+            <text class="tm fi" x="150" y="132" text-anchor="middle" font-size="40">5:00</text>
+            <text class="tb fm2" x="150" y="158" text-anchor="middle" font-size="16">跑步</text>
+            <line class="sh" x1="150" y1="180" x2="150" y2="224" stroke-width="2"/>
+            <text class="tm fi" x="150" y="256" text-anchor="middle" font-size="40">8:00</text>
+            <text class="tb fm2" x="150" y="282" text-anchor="middle" font-size="16">上班</text>
+            <text class="tb fr" x="150" y="344" text-anchor="middle" font-size="21" font-weight="700">我越来越牛</text>
+          </svg>
         </div>
-        <p class="use"><span class="use-l">看建圈</span>一句口号沉淀成整个圈子的入口，和"影响同好、建圈子"这个目标最对口。文风也可学：把跑崩、受伤、迷信玄学写成段子，降低出镜和发文的心理负担。<span class="mark">但也有反面</span>：2025 年 1 月他在日本箱根驿传无视劝阻闯入车道拍摄，引发全网批评——为内容越界的翻车案例。</p>
-        <a class="go plain" href="https://www.douyin.com/search/%E6%B2%88%E4%B9%8C%E8%B4%BC" target="_blank" rel="noopener"><span class="ic">🔍</span>在抖音搜「沈乌贼」<span class="ar">→</span></a>
-        <p class="go-note">这个没拿到主页 ID，按钮跳站内搜索。</p>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">莎哥大厉害</span><span class="tag dy">抖音 21.5 万</span><span class="tag">女 · 预期管理</span></div>
-        <p class="acct-p">健身教练、体育学背景。列在这里主要不是为了内容，是为了她的时间线。</p>
-        <div class="ev">
-          <div class="t">起号时间线</div>
-          <div class="d">2017-04 入驻 → <span class="hot">2021-11-27 才破 1 万粉</span>（熬了四年半）</div>
-          <div class="d">→ 2023-04-17 破 10 万粉（破万之后 17 个月涨了十倍）</div>
+        <div class="note-b">
+          <p class="note-t">五点跑步🏃‍♀️八点上班😇我越来越牛👍</p>
+          <p class="note-a">艾艾伊就喜欢夸自己 · 98 粉</p>
+          <div class="note-s"><span>赞 <b>530</b></span><span>评 <b>188</b></span></div>
+          <p class="note-v">不晒成绩晒态度，账号名就是人设</p>
         </div>
-        <p class="use"><span class="use-l">管预期</span>破万之前慢得吓人是常态，破万之后才有加速度。另一个反直觉的点：她最高赞的代表作是《春季跑步穿搭｜这么穿才不会感冒》5 万赞，不是专业训练内容——<strong>穿搭、赛事现场氛围、开箱这三类零门槛</strong>，专业科普那部分靠的是教练资历，抄不了。</p>
-        <a class="go plain" href="https://www.douyin.com/search/%E8%8E%8E%E5%93%A5%E5%A4%A7%E5%8E%89%E5%AE%B3" target="_blank" rel="noopener"><span class="ic">🔍</span>在抖音搜「莎哥大厉害」<span class="ar">→</span></a>
-        <p class="go-note">这个没拿到主页 ID，按钮跳站内搜索。</p>
-      </article>
-    </div>
-
-    <!-- 天花板档 -->
-    <div class="tier">
-      <div class="tier-h"><b>⚠️ 第四档 · 打法的天花板</b><span>这一档的信息量不比正面案例低</span></div>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">采言</span><span class="tag xhs">小红书</span><span class="tag f">74 粉</span><span class="tag w">纯数据流水</span></div>
-        <p class="acct-p">同样是 day 编号日更，坚持了近半年，互动趋近于零。</p>
-        <div class="ev">
-          <div class="t">《149day,晨跑4.1公里》<span class="d">2026-08-12</span></div>
-          <div class="d">4 赞 · 0 评　｜　《153day,晨跑5.0公里》2026-08-19：5 赞 · 1 评</div>
-        </div>
-        <p class="use"><span class="use-l">最该记住</span>拿她和玲子和步少对照：同样是 day 编号日更，一个 2722 赞，一个 4 赞。差别在于她只发天数和公里数，没有人、没有脸、没有生活细节。<span class="mark">互动来自"人"，不来自数据本身</span>——这是整份调研里最硬的一条结论。</p>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">杨包包包包zi</span><span class="tag xhs">小红书</span><span class="tag f">10,879 粉</span><span class="tag w">格式的上限</span></div>
-        <p class="acct-p">全马 PB 2:45、品牌挚友、马拉松私兔——成绩已经很硬了，但日常帖的数据很说明问题。</p>
-        <div class="ev">
-          <div class="t">《8.28｜今天的1小时跑步滑雪和划船》<span class="d">19 赞</span></div>
-          <div class="d">《8.25｜今天中午200个药球抛掷》17 赞</div>
-          <div class="d">置顶《配速员也是血肉之躯，请多担待》<span class="hot">2221 赞</span>（2023-12）</div>
-        </div>
-        <p class="use"><span class="use-l">看上限</span>"日期打头 + 今天练了什么"的训练日志零门槛，但天花板肉眼可见：成绩这么硬，日常帖还是两位数。唯一破两千赞的那条是有观点、有情绪的（替配速员说话）。<span class="mark">格式撑不起账号，观点才能。</span></p>
-      </article>
-
-      <article class="acct">
-        <div class="acct-h"><span class="nm">超级的K</span><span class="tag xhs">小红书</span><span class="tag w">账号已消失</span></div>
-        <p class="acct-p">2022 年被写进各种方法论文章的打卡起号案例，当年 12 万粉、20 万点赞。</p>
-        <div class="ev">
-          <div class="t">2026-08-30 站内查证结果</div>
-          <div class="d">查遍同名账号，最大的一个只有 2,627 粉，且是女性成长语录号</div>
-          <div class="d">原号大概率已改名或注销</div>
-        </div>
-        <p class="use"><span class="use-l">看节奏</span>纯打卡账号有生命周期。四年前的成功案例现在连号都找不到了——起号可以靠打卡，守住得靠别的东西。所以第一档里那些"人味"的动作不是锦上添花，是账号活下去的部分。</p>
       </article>
     </div>
   </section>
 
-  <section>
-    <div class="sec-h"><span class="dot"></span><h2>内容怎么做</h2></div>
+  <!-- ══════ PART 03 ══════ -->
+  <section id="s3">
+    <div class="sec-h">
+      <div class="bar"><span class="chip">PART 03</span><span class="rule"></span></div>
+      <h2>账号库 · 四档</h2>
+      <p class="sub">档位按"现在能不能照着做"分，不是按粉丝量</p>
+    </div>
+
+    <div class="box">
+      <p>第一档是同阶段的人，动作可以整套搬；第二档量级已经拉开，抄的是结构和公式；第三档人设底座复制不了，只看叙事怎么搭；第四档是打法的天花板，信息量不比正面案例低。</p>
+      <p class="go-note">说明：小红书账号点按钮进主页；抖音有三个账号只拿到抖音号没拿到主页 ID，按钮会跳到站内搜索页，落地后点第一个结果即可。</p>
+    </div>
+
+    <div class="tier">
+      <div class="tier-h"><b>🌱 第一档 · 贴身对标</b><span>同阶段素人，打法可以整套搬</span></div>
+      <div class="accts">
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">玲子和步少</span><span class="tag xhs">小红书</span><span class="tag f">16,344 粉</span><span class="tag">女 · 40 岁</span></div>
+          <p class="acct-p">四十岁，儿子十八岁后赴日陪读。live 实拍图配一句话正文，其余全靠话题标签。</p>
+          <div class="ev">
+            <div class="t">《四十岁去跑步—五公里打卡》<span class="d">2026-08-10</span></div>
+            <div class="d"><span class="hot">2722 赞</span> · 760 评 · 267 藏 · 184 转</div>
+            <div class="d">正文全文只有一句：「38度的浙江早上还是挺凉快的」</div>
+          </div>
+          <p class="use"><span class="use-l">照抄</span>把真实身份写进标题，然后真人出镜。那 760 条评论几乎全在问"明明只有20岁""眼下一点细纹没有怎么做到的""姐妹内衣是哪一款"——评论区自己长出来了，她一个字都没多写。<span class="mark">零文案门槛，只要敢出镜。</span></p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/5a6fbbba4eacab654c5cdd78" target="_blank" rel="noopener">🔗 点开她的主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">苏映澄</span><span class="tag xhs">小红书</span><span class="tag f">566 粉</span><span class="tag">女 · 零基础</span></div>
+          <p class="acct-p">简介写着"向内求，学习跑步+轻微力量训练的普通人，于5月22号开始慢跑，零基础，听劝"。起步时间明确，姿态放得很低。</p>
+          <div class="ev">
+            <div class="t">《夜跑5km，再慢也要坚持跑下去，跑碎懒惰》<span class="d">2026-07-15</span></div>
+            <div class="d"><span class="hot">166 赞</span> · 53 评 · 18 藏</div>
+            <div class="d">在"素人跑步""跑步 记录 女生"两个词下都进了前 20</div>
+          </div>
+          <p class="use"><span class="use-l">照抄</span>整份调研里画像最接近的一个：女性、零基础、明确写出自己哪天开始跑。标题公式是距离加一句态度金句（"跑碎懒惰"），正文门槛极低。<strong>"听劝"两个字是钩子</strong>——把姿态放低，评论区才有人愿意教你。</p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/669faded0000000024020a03" target="_blank" rel="noopener">🔗 点开她的主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">一颗减脂霞</span><span class="tag xhs">小红书</span><span class="tag f">755 粉</span><span class="tag">零粉起号样本</span></div>
+          <p class="acct-p">00 后打工人，注册后第一篇就是 Day1 开局宣告。邻赛道，但回答的正是"第一篇该怎么写"。</p>
+          <div class="ev">
+            <div class="t">《Day1｜新人博主的第一天🔄，勇闯减肥赛道》<span class="d">2026-06-23</span></div>
+            <div class="d"><span class="hot">508 赞</span> · 246 评 · 170 藏 · 55 转</div>
+            <div class="d">发这篇时账号零粉，注册不到两个月</div>
+          </div>
+          <p class="use"><span class="use-l">照抄</span>整个正文模板：身份一句话 → 数字锚点（初始 133.2，目标 98）→ 当日执行清单 → 方法宣告 → 求陪伴的话（"可贴贴｜奔奔"）→ 10 个垂类标签。换成跑步版就是初始配速和目标首个 5km。<span class="mark">零粉能拿 246 条评论，靠的是公开承诺加上求陪伴。</span></p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/6a1fa65c000000000800a801" target="_blank" rel="noopener">🔗 点开她的主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">竖心悦Joyyy</span><span class="tag xhs">小红书</span><span class="tag f">3,609 粉</span><span class="tag">女 · 上班族</span></div>
+          <p class="acct-p">港企 9 点上班，跑 5 公里再上班的时间管理叙事。</p>
+          <div class="ev">
+            <div class="t">《5km晨跑| 🇭🇰港企｜9点上班早起能做多少事》<span class="d">2024-09-02</span></div>
+            <div class="d"><span class="hot">2487 赞</span> · 71 评 · 736 藏</div>
+            <div class="d">两年后搜"早起 跑步 上班族"仍在前排，长尾极稳</div>
+          </div>
+          <p class="use"><span class="use-l">照抄</span>正文三段式：动机清单（减肥／变壮／抵抗力／自律）→ 感受型收益（"跑步让我情绪更稳定""能见到太阳吃到热乎的早餐"）→ 自我喊话（"希望自己坚持住"）。不写教程写感受，评论区才有人接话。笔记是 2024 年的，套路照用，数据别引。</p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/5fcb92e0000000000100b8f9" target="_blank" rel="noopener">🔗 点开她的主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">艾艾伊就喜欢夸自己</span><span class="tag xhs">小红书</span><span class="tag f">98 粉</span><span class="tag">女 · 自夸人设</span></div>
+          <p class="acct-p">五点跑步、八点上班。账号名本身就是人设。</p>
+          <div class="ev">
+            <div class="t">《五点跑步🏃‍♀️八点上班😇我越来越牛👍》<span class="d">2025-08-20</span></div>
+            <div class="d"><span class="hot">530 赞</span> · 188 评 · 58 藏</div>
+            <div class="d">98 粉丝拿到 530 赞，评论占点赞的 35%</div>
+          </div>
+          <p class="use"><span class="use-l">照抄</span>没成绩时最讨巧的解法：不晒成绩晒态度。互动结构偏评论——围观的人来夸、也有人来杠，正好服务"影响同好、建圈子"。<strong>98 个粉丝这个量级，是真实起点的样子。</strong></p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/5d1608cd000000001002e8e1" target="_blank" rel="noopener">🔗 点开她的主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">小刘爱跑步</span><span class="tag dy">抖音</span><span class="tag f">5,489 粉</span><span class="tag">女 · 大学生</span></div>
+          <p class="acct-p">成都酒店管理专业准大四生。大二开始跑，首半马 1:50 提到 1:34，2026 年 3 月跑完首个全马 3:27。</p>
+          <div class="ev">
+            <div class="t">置顶长文《用热爱对抗不理解，这是我的跑步人生》<span class="d">416 赞</span></div>
+            <div class="d">主页实测：关注 447 · 粉丝 5,489 · 获赞 35.3 万</div>
+            <div class="d">赞粉比 <span class="hot">64:1</span> —— 有流量，转粉不行</div>
+          </div>
+          <p class="use"><span class="use-l">照抄</span>置顶长文结构：起点低 → 成绩时间轴 → 跑步改变了什么 → 回应父母的不理解 → 价值观收尾。省吃俭用跑马、和好友拼车拼房这类细节自曝，是建立真实感最便宜的手法。<span class="mark">但要吸取她的教训</span>：获赞 35 万粉丝只有 5 千，主页缺一个"为什么要关注你"的理由。</p>
+          <a class="go" href="https://www.douyin.com/user/MS4wLjABAAAARsons8_43xBQ4rLs6-m5AcSv4KtoEyIOnkohQJSb5jU" target="_blank" rel="noopener">🔗 点开她的抖音主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">白松露和牛</span><span class="tag xhs">小红书</span><span class="tag f">690 粉</span><span class="tag w">男号 · 只看这一条</span></div>
+          <p class="acct-p">不是人设号，是一条笔记的样本——但这条笔记的机制值得每周用一次。</p>
+          <div class="ev">
+            <div class="t">《工作日一大早跑步的人都是什么工作啊》<span class="d">2025-09-27</span></div>
+            <div class="d">669 赞 · <span class="hot">870 评</span> · 156 藏</div>
+            <div class="d">评论超过点赞，也超过粉丝数</div>
+          </div>
+          <p class="use"><span class="use-l">照抄</span>一句好奇提问就把跑步同好全炸出来了。冷启动期每周发一条"向圈子提问"的笔记，是攒评论区最便宜的方式，零制作成本。同类还有「说说你们跑步后身体的变化有哪些！」280 赞 408 评。</p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/60be3879000000000100ba35" target="_blank" rel="noopener">🔗 点开这条笔记的作者 →</a>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-h"><b>📐 第二档 · 打法样板</b><span>量级已拉开，抄结构和公式，不抄体量预期</span></div>
+      <div class="accts">
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">满元棠</span><span class="tag xhs">小红书</span><span class="tag f">1,001 粉</span><span class="tag w">男号 · 意大利</span></div>
+          <p class="acct-p">跑步一周年的总结长图文，用具体数字盘点身体和心态的变化。人不对版，但这个体裁必须学。</p>
+          <div class="ev">
+            <div class="t">《坚持规律跑步第一年，总结十点变化》<span class="d">2026-05-17</span></div>
+            <div class="d"><span class="hot">271 赞</span> · 109 藏 · 90 评 —— 收藏是点赞的 40%</div>
+            <div class="d">数字锚点：一年 1112 公里、体重降 10 斤</div>
+          </div>
+          <p class="use"><span class="use-l">学体裁</span>收藏比高说明被当干货存了。标题公式是时间周期加"总结N点变化"，正文全靠具体数字撑。<span class="mark">这是流水打卡账号的固定爆点位</span>——从第一天就开始攒数据，第 100 天、半年、一年各发一篇，中间的日常流水才有意义。</p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/5c332163000000000601be8e" target="_blank" rel="noopener">🔗 点开主页看这篇 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">卡皮巴拉爱跑步（溜达版）</span><span class="tag xhs">小红书</span><span class="tag f">57 粉</span><span class="tag w">男号 · 学选题</span></div>
+          <p class="acct-p">57 个粉丝，一条笔记 231 赞 202 评。选题自带悬念的极端样本。</p>
+          <div class="ev">
+            <div class="t">《5km连续跑100天，身体会发生什么变化？》<span class="d">2025-05-16</span></div>
+            <div class="d"><span class="hot">231 赞</span> · 202 评 —— 单篇点赞是粉丝数的 4 倍</div>
+          </div>
+          <p class="use"><span class="use-l">学选题</span>"连续X天 + 身体会怎样"的疑问句企划，自带悬念和进度条，评论区变成围观打卡现场。新号冷启动立一个 100 天 flag，比泛泛记录更容易让人点关注追更。</p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/59904c2b6a6a690b10cf56d5" target="_blank" rel="noopener">🔗 点开主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">小碗爱养生</span><span class="tag xhs">小红书</span><span class="tag f">33,740 粉</span><span class="tag">女 · 00 后</span></div>
+          <p class="acct-p">邻赛道，但量级最贴近新号。"脾胃差、气血虚的脆皮00后，花半年时间养生"。</p>
+          <div class="ev">
+            <div class="t">《00后女生养脾胃 补气血的一天都干啥》<span class="d">2025-07</span></div>
+            <div class="d">两条置顶各 <span class="hot">4 万赞</span>；10 天从 3,247 粉涨到 2 万+</div>
+            <div class="d">爆发后日常帖回落到几十到几百赞 —— 真实节奏</div>
+          </div>
+          <p class="use"><span class="use-l">抄结构</span>把老干货装进个人晨间 vlog，换成"早起跑步 vlog + 健康知识字幕"直接成立。还有个动作值得学：在冷门细分里占位（她做的是"养生发糕"），大词拼不过就找小词。<strong>模仿她的人也做出了 1.4 万赞</strong>，说明这套打法本身可复制。</p>
+          <a class="go plain" href="https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E7%A2%97%E7%88%B1%E5%85%BB%E7%94%9F" target="_blank" rel="noopener">🔍 在小红书搜「小碗爱养生」 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">爱吃香菜✨</span><span class="tag xhs">小红书</span><span class="tag f">83,623 粉</span><span class="tag">女 · 日更</span></div>
+          <p class="acct-p">减脂跟练日更号，每篇只讲一个部位。爆文率 86.21%，靠的是一套模板。</p>
+          <div class="ev">
+            <div class="t">《带妹妹挑战暑假15天瘦腿Day4！大小腿都瘦了！》<span class="d">2026-07-29</span></div>
+            <div class="d"><span class="hot">10 万+ 赞</span>；《魔鬼版瘦小腿！小腿已➖8cm！》5.5 万赞</div>
+            <div class="d">最新发布 2026-08-28，日更在轨</div>
+          </div>
+          <p class="use"><span class="use-l">抄结构</span>四个统一支撑日更：封面统一模板（前后对比）、视频结构固定（效果展示→之前的样子→效果强化→方法）、标题公式化（数字+效果+部位）、前 10-15 秒复用旧素材。跑步版就是统一的数据卡封面、固定的记录结构、"第N周／配速／变化"的标题公式。抄方法，不抄她的商单节奏。</p>
+          <a class="go plain" href="https://www.xiaohongshu.com/search_result?keyword=%E7%88%B1%E5%90%83%E9%A6%99%E8%8F%9C" target="_blank" rel="noopener">🔍 在小红书搜「爱吃香菜」 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">冷冷不冷</span><span class="tag dy">抖音</span><span class="tag f">84.4 万粉</span><span class="tag">女 · 云南</span></div>
+          <p class="acct-p">女生跑步和日常训练的短 vlog，甜妹陪伴感人设。粉丝喊她"冷冷姐"。</p>
+          <div class="ev">
+            <div class="t">《我想让你练，你想让我恋？》<span class="d">2026-07-19</span></div>
+            <div class="d">视频只有 <strong>24 秒</strong>：<span class="hot">10.7 万赞</span> · 2640 评 · 1 万藏</div>
+            <div class="d">主页实测：84.4 万粉 · 获赞 1359.7 万 · 作品 258</div>
+          </div>
+          <p class="use"><span class="use-l">抄互动</span>24 秒的训练片段就能承载 10 万赞——不需要长内容和剪辑功底。更值得抄的是她怎么养评论区：标题埋谐音梗、逐条回评、粉丝把评论区当树洞用（有人来报喜"冷冷姐我中考上岸了考了723"拿了 454 赞）。<span class="mark">这正是"建圈子"的具体做法。</span>她简介挂了装备微信号，那一层不用抄。</p>
+          <a class="go" href="https://www.douyin.com/user/MS4wLjABAAAAPB_iWod5D0N6yG8y9NnLyFrDGdXg44IQL8Z0a9CVY3o" target="_blank" rel="noopener">🔗 点开她的抖音主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">野不出🐽</span><span class="tag xhs">小红书</span><span class="tag f">8,606 粉</span><span class="tag">女 · 同城地标</span></div>
+          <p class="acct-p">城市地标晨跑 vlog，一条跑道一篇——江滩、东湖挨个跑。</p>
+          <div class="ev">
+            <div class="t">《VLOG｜晨跑5KM 清晨的一切都充满生命力》<span class="d">2025-06-24</span></div>
+            <div class="d">620 赞 · 77 评；《打卡汉口江滩跑道》84 赞 · 35 评</div>
+            <div class="d">量级不大，但来的人都在同一个城市</div>
+          </div>
+          <p class="use"><span class="use-l">抄选题</span>把自己城市的跑道公园当选题库。同城标签聚来的是能约着一起跑的人——想从线上影响力走到真的圈子，这是那座桥。</p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/59efdfc04eacab53e15845d6" target="_blank" rel="noopener">🔗 点开她的主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">SmallLee.🌰</span><span class="tag xhs">小红书</span><span class="tag f">372 粉</span><span class="tag">女 · 玩梗</span></div>
+          <p class="acct-p">夜跑打卡，简介写"🏃半马 全马至今无成绩选手"——自嘲写进简介里。</p>
+          <div class="ev">
+            <div class="t">《夜跑Day.12 5km ｜何以解心率 只能摘手表》<span class="d">2025-05-27</span></div>
+            <div class="d"><span class="hot">362 赞</span> · 129 评 —— 评论占点赞 36%</div>
+          </div>
+          <p class="use"><span class="use-l">抄标题</span>把"何以解忧"改成"何以解心率"，枯燥的数据贴立刻有了性格。<span class="mark">新手压不住心率这种不完美，正是互动点</span>，不用藏着。</p>
+          <a class="go" href="https://www.xiaohongshu.com/user/profile/58d1347e6a6a6931c8b29c30" target="_blank" rel="noopener">🔗 点开她的主页 →</a>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-h"><b>🏔 第三档 · 只看叙事</b><span>人设底座复制不了，看他们怎么把故事讲成连续剧</span></div>
+      <div class="accts">
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">爱跑步的李老师</span><span class="tag dy">抖音 285 万</span><span class="tag">女 · 报告点名</span></div>
+          <p class="acct-p">一头绿发，被 2026 年的平台报告点名为小红书跑步女神。这份册子里唯一一个"官方报告认证"的案例。</p>
+          <div class="ev">
+            <div class="t">《2026 五大平台 KOL 粉丝分析研究报告》原文</div>
+            <div class="d">"小红书的 @爱跑步的李老师，以一头绿发和<span class="hot">'活人感'</span>十足的跑步、生活内容，成为跑步女神"</div>
+            <div class="d">抖音端 285 万（2025-01）／270.3 万（2024-09 官方报告）</div>
+          </div>
+          <p class="use"><span class="use-l">看两点</span>第一是<strong>标志性外形</strong>：一头绿发让她在信息流里一眼可辨，素人版可以是固定的一件衣服、一顶帽子、一条固定路线。第二是报告用的那个词——"活人感"，指的是敢露不完美、敢接话、敢有情绪。<span class="mark">2026 年平台奖励的就是这个。</span></p>
+          <a class="go plain" href="https://www.douyin.com/search/%E7%88%B1%E8%B7%91%E6%AD%A5%E7%9A%84%E6%9D%8E%E8%80%81%E5%B8%88" target="_blank" rel="noopener">🔍 在抖音搜「爱跑步的李老师」 →</a>
+          <p class="go-note">没拿到主页 ID，按钮跳站内搜索，落地点第一个结果。</p>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">董杭杭</span><span class="tag dy">抖音 33.4 万</span><span class="tag xhs">小红书 27.7 万</span></div>
+          <p class="acct-p">芭蕾舞者 → 183cm 模特 → 马拉松六大满贯七星跑者 → 2025 年转铁三。上海。</p>
+          <div class="ev">
+            <div class="t">《此条视频建议饭后观看。现在脚越来越变形了…》<span class="d">2023-08-26</span></div>
+            <div class="d"><span class="hot">6497 赞</span> · 507 评 · 920 转</div>
+            <div class="d">脚部伤痛的真实记录，是她互动最高的作品之一</div>
+          </div>
+          <p class="use"><span class="use-l">看叙事</span>身份转变的连续剧：把"我是谁、跑步怎么改变我"讲成一条十年故事线，素人版是"普通上班族→跑者"。第二是赛事节点当里程碑做，平移成首个 5km、首个 10km、首半马的连载。第三是<strong>不完美真实</strong>——脚变形的视频比精修大片更抓人，这一点不需要任何资源。</p>
+          <a class="go" href="https://www.douyin.com/user/MS4wLjABAAAAehGLqEJ9pzfR_Qfr9sf7Hpr1zowbGmBJtsw6KBH0ddo" target="_blank" rel="noopener">🔗 点开她的抖音主页 →</a>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">沈乌贼</span><span class="tag dy">抖音 24.4 万</span><span class="tag">多平台矩阵</span></div>
+          <p class="acct-p">2016 年跑步减肥起家，186 斤跑到 146 斤，一年绕西湖 160 圈。六星跑者，巴黎奥运马拉松大众组。</p>
+          <div class="ev">
+            <div class="t">跑团口号「别等了，没必要」</div>
+            <div class="d">沉淀成跑团名 + 官方号 + 胸前 slogan + 文章固定收尾</div>
+            <div class="d">代表作是自嘲式赛记：《"我，沈乌贼，跟基普乔格是同事关系"》</div>
+          </div>
+          <p class="use"><span class="use-l">看建圈</span>一句口号沉淀成整个圈子的入口，和"影响同好、建圈子"这个目标最对口。文风也可学：把跑崩、受伤、迷信玄学写成段子，降低出镜和发文的心理负担。<span class="mark">但也有反面</span>：2025 年 1 月他在日本箱根驿传无视劝阻闯入车道拍摄，引发全网批评——为内容越界的翻车案例。</p>
+          <a class="go plain" href="https://www.douyin.com/search/%E6%B2%88%E4%B9%8C%E8%B4%BC" target="_blank" rel="noopener">🔍 在抖音搜「沈乌贼」 →</a>
+          <p class="go-note">没拿到主页 ID，按钮跳站内搜索。</p>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">莎哥大厉害</span><span class="tag dy">抖音 21.5 万</span><span class="tag">女 · 预期管理</span></div>
+          <p class="acct-p">健身教练、体育学背景。列在这里主要不是为了内容，是为了她的时间线。</p>
+          <div class="ev">
+            <div class="t">起号时间线</div>
+            <div class="d">2017-04 入驻 → <span class="hot">2021-11-27 才破 1 万粉</span>（熬了四年半）</div>
+            <div class="d">→ 2023-04-17 破 10 万粉（破万之后 17 个月涨了十倍）</div>
+          </div>
+          <p class="use"><span class="use-l">管预期</span>破万之前慢得吓人是常态，破万之后才有加速度。另一个反直觉的点：她最高赞的代表作是《春季跑步穿搭｜这么穿才不会感冒》5 万赞，不是专业训练内容——<strong>穿搭、赛事现场氛围、开箱这三类零门槛</strong>，专业科普那部分靠的是教练资历，抄不了。</p>
+          <a class="go plain" href="https://www.douyin.com/search/%E8%8E%8E%E5%93%A5%E5%A4%A7%E5%8E%89%E5%AE%B3" target="_blank" rel="noopener">🔍 在抖音搜「莎哥大厉害」 →</a>
+          <p class="go-note">没拿到主页 ID，按钮跳站内搜索。</p>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-h"><b>⚠️ 第四档 · 打法的天花板</b><span>这一档的信息量不比正面案例低</span></div>
+      <div class="accts">
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">采言</span><span class="tag xhs">小红书</span><span class="tag f">74 粉</span><span class="tag w">纯数据流水</span></div>
+          <p class="acct-p">同样是 day 编号日更，坚持了近半年，互动趋近于零。</p>
+          <div class="ev">
+            <div class="t">《149day,晨跑4.1公里》<span class="d">2026-08-12</span></div>
+            <div class="d">4 赞 · 0 评　｜　《153day,晨跑5.0公里》：5 赞 · 1 评</div>
+          </div>
+          <p class="use"><span class="use-l">最该记住</span>拿她和玲子和步少对照：同样是 day 编号日更，一个 2722 赞，一个 4 赞。差别在于她只发天数和公里数，没有人、没有脸、没有生活细节。<span class="mark">互动来自"人"，不来自数据本身</span>——这是整份调研里最硬的一条结论。</p>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">杨包包包包zi</span><span class="tag xhs">小红书</span><span class="tag f">10,879 粉</span><span class="tag w">格式的上限</span></div>
+          <p class="acct-p">全马 PB 2:45、品牌挚友、马拉松私兔——成绩已经很硬了，但日常帖的数据很说明问题。</p>
+          <div class="ev">
+            <div class="t">《8.28｜今天的1小时跑步滑雪和划船》<span class="d">19 赞</span></div>
+            <div class="d">《8.25｜今天中午200个药球抛掷》17 赞</div>
+            <div class="d">置顶《配速员也是血肉之躯，请多担待》<span class="hot">2221 赞</span>（2023-12）</div>
+          </div>
+          <p class="use"><span class="use-l">看上限</span>"日期打头 + 今天练了什么"的训练日志零门槛，但天花板肉眼可见：成绩这么硬，日常帖还是两位数。唯一破两千赞的那条是有观点、有情绪的（替配速员说话）。<span class="mark">格式撑不起账号，观点才能。</span></p>
+        </article>
+
+        <article class="acct">
+          <div class="acct-h"><span class="nm">超级的K</span><span class="tag xhs">小红书</span><span class="tag w">账号已消失</span></div>
+          <p class="acct-p">2022 年被写进各种方法论文章的打卡起号案例，当年 12 万粉、20 万点赞。</p>
+          <div class="ev">
+            <div class="t">2026-08-30 站内查证结果</div>
+            <div class="d">查遍同名账号，最大的一个只有 2,627 粉，且是女性成长语录号</div>
+            <div class="d">原号大概率已改名或注销</div>
+          </div>
+          <p class="use"><span class="use-l">看节奏</span>纯打卡账号有生命周期。四年前的成功案例现在连号都找不到了——起号可以靠打卡，守住得靠别的东西。所以第一档里那些"人味"的动作不是锦上添花，是账号活下去的部分。</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PART 04 ══════ -->
+  <section id="s4">
+    <div class="sec-h">
+      <div class="bar"><span class="chip">PART 04</span><span class="rule"></span></div>
+      <h2>内容怎么做</h2>
+      <p class="sub">从对标里提出来的、能直接执行的部分</p>
+    </div>
 
     <div class="box">
       <h3><span class="n">01</span>最大的杠杆是身份，不是成绩</h3>
@@ -608,12 +761,14 @@
       </div>
 
       <h3><span class="n">03</span>拿来就能填的公式</h3>
-      <div class="fml"><b>身份标签 + 动作 —— 「四十岁去跑步—五公里打卡」</b><span>2722 赞 760 评。反差越大评论越多，是这次数据里最有效的标题结构。</span></div>
-      <div class="fml"><b>具体时刻 + 量化悬念 + 身份 —— 「6:30起床能做多少事✨25+独居女生」</b><span>1 万赞。"X点起床能做多少事"几乎是这个赛道的万能钩子，多个不同账号都在用。</span></div>
-      <div class="fml"><b>时间周期 + 身体变化疑问句 —— 「5km连续跑100天，身体会发生什么变化？」</b><span>57 个粉丝拿到 231 赞 202 评。自带悬念和进度条，素人赛道最稳的爆点选题。</span></div>
-      <div class="fml"><b>向圈子提问 —— 「工作日一大早跑步的人都是什么工作啊」</b><span>669 赞 870 评，评论超过点赞。冷启动期每周一条。</span></div>
-      <div class="fml"><b>Day 编号 + 玩梗 —— 「夜跑Day.12 5km｜何以解心率 只能摘手表」</b><span>编号自带坚持人设，但必须配玩梗或生活叙事——采言的教训在前面。</span></div>
-      <div class="fml"><b>距离 + 态度金句 —— 「夜跑5km，再慢也要坚持跑下去，跑碎懒惰」</b><span>566 粉的素人写法。正文门槛极低，情绪浓度靠一个动词短语撑起来。</span></div>
+      <div class="fmls">
+        <div class="fml"><b>身份标签 + 动作<br>「四十岁去跑步—五公里打卡」</b><span>2722 赞 760 评。反差越大评论越多，是这次数据里最有效的标题结构。</span></div>
+        <div class="fml"><b>具体时刻 + 量化悬念 + 身份<br>「6:30起床能做多少事✨25+独居女生」</b><span>1 万赞。"X点起床能做多少事"几乎是这个赛道的万能钩子，多个不同账号都在用。</span></div>
+        <div class="fml"><b>时间周期 + 身体变化疑问句<br>「5km连续跑100天，身体会发生什么变化？」</b><span>57 个粉丝拿到 231 赞 202 评。自带悬念和进度条，素人赛道最稳的爆点选题。</span></div>
+        <div class="fml"><b>向圈子提问<br>「工作日一大早跑步的人都是什么工作啊」</b><span>669 赞 870 评，评论超过点赞。冷启动期每周一条。</span></div>
+        <div class="fml"><b>Day 编号 + 玩梗<br>「夜跑Day.12 5km｜何以解心率 只能摘手表」</b><span>编号自带坚持人设，但必须配玩梗或生活叙事——采言的教训在前面。</span></div>
+        <div class="fml"><b>距离 + 态度金句<br>「夜跑5km，再慢也要坚持跑下去，跑碎懒惰」</b><span>566 粉的素人写法。正文门槛极低，情绪浓度靠一个动词短语撑起来。</span></div>
+      </div>
 
       <h3><span class="n">04</span>正文可以很短</h3>
       <p>深读了几篇高赞笔记，正文的下限比想象中低得多。玲子和步少那条 2722 赞的，正文就一句"38度的浙江早上还是挺凉快的"，加 10 个话题标签和 4 张 live 实拍图。爱跑步的婷姐日更的模板是配速、心率、步频、出门时间、气温五个数据，后面跟两句当天的真实生活。舍舍那条 1 万赞的，正文干脆只有标签，内容全在视频里。</p>
@@ -625,11 +780,14 @@
     </div>
   </section>
 
-  <section>
-    <div class="sec-h"><span class="dot"></span><h2>第一个月怎么动</h2></div>
-    <div class="box" style="margin-bottom:14px">
-      <p>不需要等准备好。这四周的安排按调研里可验证的做法排，每周产出都不超过一个人的业余时间。</p>
+  <!-- ══════ PART 05 ══════ -->
+  <section id="s5">
+    <div class="sec-h">
+      <div class="bar"><span class="chip">PART 05</span><span class="rule"></span></div>
+      <h2>第一个月怎么动</h2>
+      <p class="sub">不需要等准备好，每周产出都不超过一个人的业余时间</p>
     </div>
+
     <div class="wks">
       <div class="wk"><span class="w">第 1 周</span><b>把身份定下来，发 Day1</b>
         <p>账号名做成提问式或带身份标签。第一篇直接发 Day1 开局宣告：身份一句话 + 数字锚点（现在的配速和目标）+ 一句求陪伴。别等内容攒够，宣告本身就是选题。</p></div>
@@ -640,18 +798,30 @@
       <div class="wk"><span class="w">第 4 周</span><b>第 30 天总结 + 开挑战企划</b>
         <p>用攒了一个月的数字写一篇总结：跑了多少公里、配速变化、身体和情绪的变化。紧接着开一个 30 天挑战招募，把第一个月认识的人拉进来。</p></div>
     </div>
+
     <div class="box" style="margin-top:14px">
       <p>四周之后回头看数据，判断标准可以简单点：点击率低说明封面标题有问题，收藏率低说明内容太水，互动高但涨粉低说明主页缺关注理由——小刘爱跑步获赞 35 万只有 5 千粉，就是栽在最后这一条上。</p>
     </div>
   </section>
 
-  <footer>
-    <h4>关于数据</h4>
-    <p>小红书账号的粉丝数是 2026-08-29／30 用站内接口逐个查的，抖音账号是主页实测加多来源交叉验证。笔记的点赞评论收藏为查证当日数值，会随时间变化。2026 年之前的数据都标了年份，引用时注意时效。</p>
-    <p>有两个小红书账号（爱跑步的婷姐、阿杰先冲了）在复查时接口只返回了"1千+"这样的分桶值，没拿到精确数，所以正文里没有标注它们的粉丝量。</p>
-    <h4>几处纠错</h4>
-    <p>抖音那个 84.4 万粉的账号，早期资料里叫"自律的小木"，现网实际是"冷冷不冷"。"思思雯雯"被多份资料标成素人记录型，实际简介是退役军人加斯巴达勇士赛亚锦赛冠军，不能当素人对标，所以没有收进来。另外有几个账号虽然内容对版但是男性博主（满元棠、白松露和牛、卡皮巴拉），卡片上都标了出来，学体裁和选题可以，当"同类人"参照不合适。</p>
-  </footer>
+  <!-- ══════ 附录 ══════ -->
+  <section id="s6">
+    <div class="sec-h">
+      <div class="bar"><span class="chip">附录</span><span class="rule"></span></div>
+      <h2>数据说明与纠错</h2>
+    </div>
+
+    <footer style="margin-top:0">
+      <h4>数据怎么来的</h4>
+      <p>小红书账号的粉丝数是 2026-08-29／30 用站内接口逐个查的，抖音账号是主页实测加多来源交叉验证。笔记的点赞评论收藏为查证当日数值，会随时间变化。2026 年之前的数据都标了年份，引用时注意时效。有两个小红书账号（爱跑步的婷姐、阿杰先冲了）在复查时接口只返回了"1千+"这样的分桶值，没拿到精确数，所以卡片上按分桶标注、不写死具体数字。</p>
+
+      <h4>页面里的示意图</h4>
+      <p>笔记卡和封面都是<strong>用代码画的示意图</strong>，不是原图。标题、粉丝数、点赞评论收藏是实测真实数据，封面按每个账号的实际排版结构还原——目的是让人一眼看清"她的封面上放了什么、正文有多长"。没有抓取任何人的照片：那是别人的作品，放进一个公开页面不合适，而且要学的本来就是结构不是那张图。</p>
+
+      <h4>几处纠错</h4>
+      <p>抖音那个 84.4 万粉的账号，早期资料里叫"自律的小木"，现网实际是"冷冷不冷"。"思思雯雯"被多份资料标成素人记录型，实际简介是退役军人加斯巴达勇士赛亚锦赛冠军，不能当素人对标，所以没有收进来。另外有几个账号虽然内容对版但是男性博主（满元棠、白松露和牛、卡皮巴拉），卡片上都标了出来——学体裁和选题可以，当"同类人"参照不合适。</p>
+    </footer>
+  </section>
 
 </div>
 </body>
