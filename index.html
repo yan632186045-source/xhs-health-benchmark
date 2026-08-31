@@ -228,6 +228,53 @@
   .fml b { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.6; }
   .fml span { font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
 
+  /* ══ 正文结构示意 ══ */
+
+  .bodys { display: grid; grid-template-columns: repeat(auto-fit, minmax(268px,1fr)); gap: 14px; margin: 4px 0 0; }
+  .bspec { background: var(--card-2); border-radius: 14px; padding: 18px 19px 20px; }
+  .bspec h5 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+  .bspec .who { font-size: 12px; color: var(--muted); display: block; margin-bottom: 14px; }
+  .lines { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .ln { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 15%, transparent); }
+  .ln.s { width: 44%; } .ln.m { width: 74%; }
+  .ln.d { background: color-mix(in srgb, var(--red) 42%, transparent); }
+  .ln.tags {
+    height: 15px; border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--red-soft) 0 26px, transparent 26px 30px);
+  }
+  .bspec p { font-size: 13px; line-height: 1.65; color: var(--ink-2); margin: 0; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; font-size: 12.5px; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 22px; height: 8px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; }
+
+  /* ══ 对比条 / 配比条 ══ */
+
+  .bars { display: flex; flex-direction: column; gap: 15px; margin: 4px 0 0; }
+  .bar-row { display: grid; grid-template-columns: 92px 1fr 62px; align-items: center; gap: 13px; }
+  .bar-row .lb { font-size: 14px; font-weight: 600; }
+  .bar-row .tr { height: 26px; border-radius: 7px; background: var(--card-2); overflow: hidden; }
+  .bar-row .fl { height: 100%; border-radius: 7px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+  .bar-row.on .fl { background: var(--red); }
+  .bar-row .vl { font-family: var(--fm); font-size: 15px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .bar-row.on .vl { color: var(--red); }
+
+  .mix { display: flex; height: 34px; border-radius: 9px; overflow: hidden; margin: 4px 0 12px; }
+  .mix span { display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .mix .m1 { background: var(--red); }
+  .mix .m2 { background: color-mix(in srgb, var(--red) 72%, #fff 28%); }
+  .mix .m3 { background: color-mix(in srgb, var(--red) 48%, #fff 52%); }
+  .mix .m4 { background: color-mix(in srgb, var(--red) 28%, #fff 72%); color: var(--ink); }
+
+  /* ══ 起号曲线 ══ */
+
+  .curve { background: var(--card-2); border-radius: 14px; padding: 20px 20px 14px; margin: 4px 0 0; }
+  .curve svg { width: 100%; height: auto; display: block; }
+  .curve .cl { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .curve .cd { fill: var(--red); }
+  .curve .cax { stroke: var(--hair); stroke-width: 1.5; }
+  .curve .ct { fill: var(--ink-2); font-family: var(--fs); }
+  .curve .cm { fill: var(--muted); font-family: var(--fs); }
+
   .wks { display: grid; grid-template-columns: repeat(auto-fit, minmax(238px,1fr)); gap: 14px; }
   .wk { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 22px 21px; }
   .wk .w { display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--red); border-radius: 100px; padding: 3px 12px; margin-bottom: 12px; }
@@ -289,6 +336,15 @@
       <p>小红书做主场，抖音只发切片。小红书跑步人群女性占 <span class="num">72%</span>，抖音的马拉松内容女性只占 <span class="num">48.1%</span>。同一条晨跑视频，在小红书面对的是"我也想跑"的参与者，在抖音面对的是看热闹的观众。</p>
       <p>更直接的证据是一个人的选择。<strong>董杭杭</strong>——芭蕾舞者转模特转六大满贯跑者——她的抖音两年净掉 <span class="num">4.4</span> 万粉，同期把日更阵地挪到了小红书，那边一直更到 2026-08-29。一个有资源有故事的人用脚投票，比任何分析都实在。</p>
       <p><span class="mark">2026 年的平台风向也站在这一边。</span>《2026 五大平台 KOL 粉丝分析研究报告》里，小红书的运动健身、生活记录类目"持续扩容"，内容消费正从"种草"转向"生活方式分享"；抖音那边，生活记录已超越幽默搞笑成为粉丝贡献度最高的领域。同一份报告点名的小红书跑步案例，就是第三档里的爱跑步的李老师——记住她靠的那个词：<strong>活人感</strong>。</p>
+    </div>
+
+    <div class="box" style="margin-top:14px">
+      <h3 style="margin-top:0"><span class="n">看这个</span>同一条跑步内容，两个平台的观众不一样</h3>
+      <div class="bars">
+        <div class="bar-row on"><span class="lb">小红书</span><span class="tr"><span class="fl" style="width:72%"></span></span><span class="vl">72%</span></div>
+        <div class="bar-row"><span class="lb">抖音</span><span class="tr"><span class="fl" style="width:48.1%"></span></span><span class="vl">48.1%</span></div>
+      </div>
+      <p class="cap" style="margin-top:14px">跑步／马拉松内容受众里的女性占比。同一条晨跑视频，在小红书面对的是"我也想跑"的参与者，在抖音面对的是看热闹的观众——主阵地的选择就定在这条差距上。</p>
     </div>
 
     <div class="facts" style="margin-top:14px">
@@ -748,6 +804,12 @@
 
       <h3><span class="n">02</span>四类内容，各干各的活</h3>
       <p>调研里所有跑通的账号，内容都能归进这四类。比例是按"要影响力和圈子、不要变现"这个目标给的建议，不是平台规律。</p>
+      <div class="mix">
+        <span class="m1" style="width:50%">日常记录 50%</span>
+        <span class="m2" style="width:20%">提问接龙 20%</span>
+        <span class="m3" style="width:15%">里程碑 15%</span>
+        <span class="m4" style="width:15%">挑战企划 15%</span>
+      </div>
       <div class="scroll">
         <table>
           <thead><tr><th>类型</th><th>占比</th><th>干什么用</th><th>照着谁做</th></tr></thead>
@@ -772,10 +834,55 @@
 
       <h3><span class="n">04</span>正文可以很短</h3>
       <p>深读了几篇高赞笔记，正文的下限比想象中低得多。玲子和步少那条 2722 赞的，正文就一句"38度的浙江早上还是挺凉快的"，加 10 个话题标签和 4 张 live 实拍图。爱跑步的婷姐日更的模板是配速、心率、步频、出门时间、气温五个数据，后面跟两句当天的真实生活。舍舍那条 1 万赞的，正文干脆只有标签，内容全在视频里。</p>
+      <div class="bodys">
+        <div class="bspec">
+          <h5>一句话 + 十个标签</h5><span class="who">玲子和步少 · 2722 赞</span>
+          <div class="lines"><div class="ln m"></div><div class="ln tags"></div><div class="ln tags"></div></div>
+          <p>正文全文就是「38度的浙江早上还是挺凉快的」，后面跟 10 个话题标签，配 4 张 live 实拍图。</p>
+        </div>
+        <div class="bspec">
+          <h5>数据块 + 两句生活</h5><span class="who">爱跑步的婷姐 · 日更模板</span>
+          <div class="lines"><div class="ln d"></div><div class="ln d"></div><div class="ln d s"></div><div class="ln"></div><div class="ln m"></div><div class="ln tags"></div></div>
+          <p>配速心率步频出门时间气温五项，后面两句当天真事（台风降温、明天女儿不用早起），5 个标签。</p>
+        </div>
+        <div class="bspec">
+          <h5>Day1 开局模板</h5><span class="who">一颗减脂霞 · 508 赞 246 评</span>
+          <div class="lines"><div class="ln m"></div><div class="ln d s"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div><div class="ln tags"></div><div class="ln tags"></div></div>
+          <p>身份一句话 → 数字锚点 → 当日清单 → 方法宣告 → 求陪伴的话 → 10 个标签。六段，每段一两行。</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style="background:color-mix(in srgb, var(--ink) 15%, transparent)"></i>普通句子</span>
+        <span><i style="background:color-mix(in srgb, var(--red) 42%, transparent)"></i>数字</span>
+        <span><i style="background:repeating-linear-gradient(90deg, var(--red-soft) 0 9px, transparent 9px 11px)"></i>话题标签</span>
+      </div>
+      <p class="cap" style="margin-top:14px">三个都是拿到好数据的笔记——最长的那个也就六段，每段一两行。<strong>正文的下限比想象中低得多。</strong></p>
+
       <p>所以不用憋长文。图文比视频门槛低得多，起步期完全够用。话题标签铺 8 到 10 个，全部垂类不掺杂，<span style="color:var(--blue);font-weight:600">#跑步打卡</span> 和 <span style="color:var(--blue);font-weight:600">#跑了就友</span> 是现成的社群入口。</p>
 
       <h3><span class="n">05</span>关于速度，先把预期摆平</h3>
       <p>小红书的分发方式决定了爆发弱但长尾稳——同一个账号常年反复上涨粉榜，靠的是复利不是单点爆发。按季度千粉、一年万粉来定目标比较接近现实，别拿抖音的速度来套。<strong>莎哥大厉害熬了四年半才破万粉</strong>，破万之后 17 个月涨了十倍，这个形状比"三个月起号"的说法可信得多。</p>
+      <div class="curve">
+        <svg viewBox="0 0 600 250" role="img" aria-label="莎哥大厉害的粉丝增长曲线：2017年4月入驻后近乎水平，2021年11月才破1万粉，之后到2023年4月陡升到10万粉">
+          <line class="cax" x1="50" y1="200" x2="588" y2="200"/>
+          <line class="cax" x1="50" y1="30" x2="50" y2="200"/>
+          <text class="cm" x="44" y="205" text-anchor="end" font-size="11">0</text>
+          <text class="cm" x="44" y="188" text-anchor="end" font-size="11">1万</text>
+          <text class="cm" x="44" y="45" text-anchor="end" font-size="11">10万</text>
+          <path class="cl" d="M 50 200 L 455 184 L 580 40"/>
+          <circle class="cd" cx="50" cy="200" r="5"/>
+          <circle class="cd" cx="455" cy="184" r="5"/>
+          <circle class="cd" cx="580" cy="40" r="5"/>
+          <text class="ct" x="50" y="222" font-size="12">2017.04</text>
+          <text class="cm" x="50" y="237" font-size="11">入驻</text>
+          <text class="ct" x="455" y="222" text-anchor="middle" font-size="12">2021.11</text>
+          <text class="cm" x="455" y="237" text-anchor="middle" font-size="11">熬了四年半，才破 1 万粉</text>
+          <text class="ct" x="580" y="70" text-anchor="end" font-size="12">2023.04 破 10 万粉</text>
+          <text class="cm" x="580" y="86" text-anchor="end" font-size="11">17 个月涨十倍</text>
+        </svg>
+      </div>
+      <p class="cap" style="margin-top:14px">莎哥大厉害的粉丝曲线。<strong>前四年半几乎是一条平线</strong>——这段最容易让人放弃，但它是常态；破万之后才有加速度。给新号定目标时，把这个形状放在心里，比记住任何一个涨粉数字都有用。</p>
+
       <p>好消息是空位确实在：这次搜下来，1 万到 100 万这个区间里，定位清晰的女性跑步生活号并不多——大部分要么是几十万粉的女神型，要么是几百粉的同质化打卡小号。<span class="mark">中间那段是空的。</span></p>
     </div>
   </section>
